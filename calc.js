@@ -28,7 +28,7 @@
   'use strict';
   var H = null, EL = null, R = null, clock = null;
   var XP = { high: 25, medium: 50, low: 60, exam: 80 };
-  var CONTENT_SRC = 'calc-content.js?v=20261129a';
+  var CONTENT_SRC = 'calc-content.js?v=20261129c';
   var LEVELS = [
     { id: 'high', name: 'High', note: 'Every step is a choice. A wrong choice greys out and shows a hint. The rule, the ready words and the signal are on the card.' },
     { id: 'medium', name: 'Medium', note: 'You choose the THINK answers, then type each value. The program checks it by rule, then the AI check reads its meaning.' },

@@ -54,7 +54,7 @@ var NOT_DIR = {
 /* THINK steps that need a reading of the prompt (METHOD §3A, hand-read in the pilot). */
 var THINK = {
   'p-cars-city': {
-    strong: { ok: '"wherever", in the second view', wrong: [['"should", in the first view', '"Should" gives advice; it is not a word that claims everything.'], ['"some", at the start of the first view', '"Some" is already a limited word.'], ['"own", in the instruction', 'Look at the two views, not the instruction sentence.']] },
+    strong: { ok: '"wherever", in the second view; the first view asks for a total ban', wrong: [['"should", in the first view', '"Should" gives advice; it is not a word that claims everything.'], ['"some", at the start of the first view', '"Some" is already a limited word.'], ['"own", in the instruction', 'Look at the two views, not the instruction sentence.']] },
     actor: { ok: 'Governments: at city scale, councils or city authorities', wrong: [['Individuals: each driver decides alone', 'Drivers have a right in the second view; they are not asked to act on the issue.'], ['Car companies', 'The prompt never mentions them. Use only who the prompt names.'], ['Nobody: no one acts in this prompt', 'Look at the subject of the first "should".']] }
   },
   'p-fast-food-tax': {
@@ -83,7 +83,11 @@ var THINK = {
    prompt's second cause sits in the app's own B2 Problem playbook line
    (after template.js PLAYBOOKS.PROBLEM.frames.B2.bodyA, "Unfortunately, … hard to solve"), not in "However, …, so this
    point has its limits". To revert, set PROBLEM_BODYA_67 to null. */
-var PROBLEM_BODYA_67 = 'The first key point is {facetA}. It works by {mechA}.{a1} We can see this clearly in {exA}.{a2} Unfortunately, a second cause makes this problem hard to solve: {nuanceA}.{a3}';
+var PROBLEM_BODYA_67 = 'The root of the problem is {facetA}. It creates the problem by {mechA}.{a1} We can see the effect in {exA}.{a2} Unfortunately, a second cause makes this problem worse: {nuanceA}.{a3}';
+/* Fable review WS2 #4 (29 Nov 2026): Tree C codes corrected where the pilot's code contradicts the tree's own order */
+var NUANCE_OVERRIDE = { 'p-fast-food-tax': { B: 'C3' }, 'p-rural-youth': { A: 'C1' } };
+/* Blind marking (29 Nov 2026): "Seldom, however, is this the whole story" misuses "seldom" */
+var LINE_FIX = [['Seldom, however, is this the whole story:', 'This, however, is not the whole story:']];
 function stripSecondCause(v) { return v.replace(/^a second cause is that /i, ''); }
 
 function dirId(r) {
@@ -108,6 +112,7 @@ P.examples.forEach(function (r) {
     vars.nuanceA = stripSecondCause(vars.nuanceA);
   }
   var cn = r.decisions && r.decisions.C_nuanceFrame || {};
+  LINE_FIX.forEach(function (lf) { Object.keys(frames).forEach(function (k) { frames[k] = frames[k].split(lf[0]).join(lf[1]); }); });
   pr.runs[d][r.band] = {
     direction: r.direction,
     vars: vars,
@@ -117,7 +122,7 @@ P.examples.forEach(function (r) {
     frameSet: r.frameSet,
     extras: (r.extra || []).map(function (x) { return { anchor: x.anchor, text: x.text }; }),
     facts: (r.facts || []).map(function (f) { return typeof f === 'string' ? f : (f.claim || f.text || JSON.stringify(f)); }),
-    nuance: { A: codes(cn.nuanceA), B: codes(cn.nuanceB) },
+    nuance: { A: (NUANCE_OVERRIDE[id] || {}).A || codes(cn.nuanceA), B: (NUANCE_OVERRIDE[id] || {}).B || codes(cn.nuanceB) },
     rules: {
       type: r.decisions.A_typeAndSlotJobs, position: r.decisions.B_positionWords, actor: (r.decisions.D_actorAndModal || {}).actor,
       modal: (r.decisions.D_actorAndModal || {}).modal, domain: r.decisions.E_domainCollocation, reference: r.decisions.F_referenceAndLinkers, band: r.decisions.G_bandWording

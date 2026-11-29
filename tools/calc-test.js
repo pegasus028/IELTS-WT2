@@ -93,14 +93,14 @@ K.prompts().forEach(function (id) {
       ok(fresh <= 0.5, tag + ': the restated Position repeats ' + Math.round(fresh * 100) + '% of the Position\'s words');
       ok(!/\d/.test(c.text) || (r.facts && r.facts.length), tag + ': a digit in the essay with no checked fact');
       var pe = pilotEssay(id, band, dir);
-      var changed = p.type === 'PROBLEM' && band < 8 && CC.problemBodyA67;
+      var changed = (p.type === 'PROBLEM' && band < 8 && CC.problemBodyA67) || (pe && /Seldom, however/.test(pe));
       if (pe && !changed) ok(norm(pe) === norm(c.text), tag + ': compiled essay differs from the pilot essay');
       /* 2 */
       Object.keys(D.vars).forEach(function (key) {
         var sp = K.shapeProblems(key, D.vars[key], { facts: r.facts && r.facts.length });
         ok(!sp.length, tag + ' ' + key + ': ' + (sp[0] && sp[0][1]) + ' — "' + D.vars[key] + '"');
-        var cv = K.checkValue(p, band, dir, key, D.vars[key]);
-        ok(cv.status === 'ok', tag + ' ' + key + ': checkValue does not accept the program\'s own value (' + cv.note + ')');
+        var cv = K.checkValue(p, band, dir, key, D.vars[key], null, { full: true });
+        ok(cv.status === 'ok', tag + ' ' + key + ': checkValue (every rule, no short cut) does not accept the program\'s own value (' + cv.note + ')');
       });
       /* 3 */
       var steps = K.steps(p, band, dir);
@@ -119,6 +119,8 @@ K.prompts().forEach(function (id) {
             ok(cv.status !== 'ok', tag + ' ' + st.id + ': the rule-breaking option is accepted by checkValue: "' + w[0] + '"');
           }
         });
+        st.wrong.forEach(function (w) { ok(norm(w[0]).indexOf(norm(st.ok)) < 0, tag + ' ' + st.id + ': a wrong option contains the right one word for word: "' + w[0] + '"'); });
+        st.wrong.forEach(function (w) { var m = /frame already (?:says|supplies|has the contrast word) \(?"([^"]+)"/.exec(w[1]); if (m) ok(JSON.stringify(r.frames).toLowerCase().indexOf(m[1].toLowerCase().replace(/…/g, '').split(' ')[0]) >= 0, tag + ' ' + st.id + ': a hint quotes frame words that are not in this frame: "' + m[1] + '"'); });
         stepCount++;
         if (st.wrong.every(function (w) { return String(st.ok).length > String(w[0]).length; })) longestCount++;
         places[st.place]++;
@@ -129,6 +131,19 @@ K.prompts().forEach(function (id) {
     });
   });
 });
+/* 5 the Medium checker on typed answers (tools/calc/cases.json) */
+var cases = JSON.parse(fs.readFileSync(path.join(__dirname, 'calc', 'cases.json'), 'utf8')).cases, caseOk = 0;
+cases.forEach(function (cs) {
+  var cv = K.checkValue(cs[0], cs[2], cs[1], cs[3], cs[4]), got = cv.status === 'ok' ? 'ok' : 'no';
+  ok(got === cs[5], 'checker case ' + cs[0] + ' B' + cs[2] + ' ' + cs[3] + ': "' + cs[4] + '" → ' + cv.status + ' (' + cv.note + '), want ' + cs[5]); if (got === cs[5]) caseOk++;
+});
+/* 6 compile with her own values: proper nouns keep capitals; an extra sentence goes only with the program's value before it */
+var cc = K.compile('p-cars-city', 7, 'D3', { exA: "London's congestion charge on cars entering the centre", nuanceA: 'night workers with no bus would lose their jobs' });
+ok(cc.text.indexOf("London's congestion charge") >= 0, 'compile lowers a proper noun');
+ok(cc.text.indexOf('Such a ban could leave a nurse') < 0, 'compile keeps the program\'s extra sentence after her own Nuance A');
+/* 7 answer places differ between prompts */
+var seqs = {}; K.prompts().forEach(function (id) { var st = K.steps(id, 7); seqs[st.map(function (x) { return x.place; }).join('')] = 1; });
+ok(Object.keys(seqs).length === K.prompts().length, 'two prompts share the same sequence of answer places');
 ok(longestCount <= stepCount / 3, 'the right option is the longest in ' + longestCount + ' of ' + stepCount + ' steps (at most a third)');
 ok(places.every(function (n) { return n >= stepCount * 0.15; }), 'right-option places are not spread: ' + places.join(' / '));
 
@@ -137,5 +152,6 @@ var agree = 0;
 C.PROMPTS.forEach(function (p) { var s = K.signals(p); if (s.typeAgrees) agree++; else console.log('  FAIL  DECODE type for ' + p.id + ': ' + s.type + ' vs ' + p.type); });
 ok(agree === C.PROMPTS.length, 'DECODE type agrees on ' + agree + ' of ' + C.PROMPTS.length);
 
+console.log('checker cases: ' + caseOk + ' of ' + cases.length);
 console.log('\ncalc-test: ' + (fails ? fails + ' FAILED, ' : 'all ') + oks + ' checks passed' + (warns ? ' · ' + warns + ' warnings' : '') + ' · right option longest in ' + longestCount + '/' + stepCount + ' · places ' + places.join('/'));
 process.exit(fails ? 1 : 0);

@@ -132,7 +132,7 @@ window.CALC_CONTENT = {
    }
   }
  },
- "problemBodyA67": "The first key point is {facetA}. It works by {mechA}.{a1} We can see this clearly in {exA}.{a2} Unfortunately, a second cause makes this problem hard to solve: {nuanceA}.{a3}",
+ "problemBodyA67": "The root of the problem is {facetA}. It creates the problem by {mechA}.{a1} We can see the effect in {exA}.{a2} Unfortunately, a second cause makes this problem worse: {nuanceA}.{a3}",
  "directions": {
   "DISCUSS": [
    {
@@ -261,7 +261,7 @@ window.CALC_CONTENT = {
    "defaultDir": "D3",
    "think": {
     "strong": {
-     "ok": "\"wherever\", in the second view",
+     "ok": "\"wherever\", in the second view; the first view asks for a total ban",
      "wrong": [
       [
        "\"should\", in the first view",
@@ -470,7 +470,7 @@ window.CALC_CONTENT = {
       },
       "frames": {
        "intro": "Opinion is divided on {core}. Proponents emphasise {shortA}, whereas critics point to {shortB}. This essay argues that {position}.",
-       "bodyA": "At the heart of the first view lies {facetA}. The argument rests on {mechA}.{a1} A telling case is {exA}.{a2} Seldom, however, is this the whole story: {nuanceA}.{a3}",
+       "bodyA": "At the heart of the first view lies {facetA}. The argument rests on {mechA}.{a1} A telling case is {exA}.{a2} This, however, is not the whole story: {nuanceA}.{a3}",
        "bodyB": "The other side of the question is {facetB}. Its force derives from {mechB}.{b1} The effect is visible in {exB}.{b2} It would be simplistic, however, to accept this without qualification: {nuanceB}.{b3}",
        "conclusion": "On balance, {positionR}. The case rests on a simple principle: {rationale}."
       },
@@ -676,7 +676,7 @@ window.CALC_CONTENT = {
       "facts": [],
       "nuance": {
        "A": "C6",
-       "B": "C4"
+       "B": "C3"
       },
       "rules": {
        "type": "DISCUSS: Facet A = view A (tax for health) · Nuance A = limit of view A · Facet B = view B (free choice) · Nuance B = limit of view B · Position = the terms",
@@ -741,7 +741,7 @@ window.CALC_CONTENT = {
       "facts": [],
       "nuance": {
        "A": "C6",
-       "B": "C4"
+       "B": "C3"
       },
       "rules": {
        "type": "DISCUSS: Facet A = view A (tax for health) · Nuance A = limit of view A · Facet B = view B (free choice) · Nuance B = limit of view B · Position = the terms",
@@ -788,7 +788,7 @@ window.CALC_CONTENT = {
       },
       "frames": {
        "intro": "Opinion is divided on {core}. Proponents emphasise {shortA}, whereas critics point to {shortB}. This essay argues that {position}.",
-       "bodyA": "At the heart of the first view lies {facetA}. The argument rests on {mechA}.{a1} A telling case is {exA}.{a2} Seldom, however, is this the whole story: {nuanceA}.{a3}",
+       "bodyA": "At the heart of the first view lies {facetA}. The argument rests on {mechA}.{a1} A telling case is {exA}.{a2} This, however, is not the whole story: {nuanceA}.{a3}",
        "bodyB": "The other side of the question is {facetB}. Its force derives from {mechB}.{b1} The effect is visible in {exB}.{b2} It would be simplistic, however, to accept this without qualification: {nuanceB}.{b3}",
        "conclusion": "On balance, {positionR}. The case rests on a simple principle: {rationale}."
       },
@@ -808,7 +808,7 @@ window.CALC_CONTENT = {
       ],
       "nuance": {
        "A": "C6",
-       "B": "C4"
+       "B": "C3"
       },
       "rules": {
        "type": "DISCUSS: Facet A = view A (tax for health) · Nuance A = limit of view A · Facet B = view B (free choice) · Nuance B = limit of view B · Position = the terms",
@@ -1376,7 +1376,7 @@ window.CALC_CONTENT = {
       },
       "frames": {
        "intro": "The question of {core} matters to many people today. This essay examines {shortA} and {shortB} and argues that {position}.",
-       "bodyA": "The first key point is {facetA}. It works by {mechA}.{a1} We can see this clearly in {exA}.{a2} Unfortunately, a second cause makes this problem hard to solve: {nuanceA}.{a3}",
+       "bodyA": "The root of the problem is {facetA}. It creates the problem by {mechA}.{a1} We can see the effect in {exA}.{a2} Unfortunately, a second cause makes this problem worse: {nuanceA}.{a3}",
        "bodyB": "The second key point is {facetB}. It operates through {mechB}, and the effect is visible in {exB}.{b1} Even so, {nuanceB}, which is worth remembering.{b2}",
        "conclusion": "In conclusion, {positionR}. Taking {shortA} together with {shortB}, this is the most reasonable view, because {rationale}."
       },
@@ -1437,7 +1437,7 @@ window.CALC_CONTENT = {
       },
       "frames": {
        "intro": "The question of {core} matters to many people today. This essay examines {shortA} and {shortB} and argues that {position}.",
-       "bodyA": "The first key point is {facetA}. It works by {mechA}.{a1} We can see this clearly in {exA}.{a2} Unfortunately, a second cause makes this problem hard to solve: {nuanceA}.{a3}",
+       "bodyA": "The root of the problem is {facetA}. It creates the problem by {mechA}.{a1} We can see the effect in {exA}.{a2} Unfortunately, a second cause makes this problem worse: {nuanceA}.{a3}",
        "bodyB": "The second key point is {facetB}. It operates through {mechB}, and the effect is visible in {exB}.{b1} Even so, {nuanceB}, which is worth remembering.{b2}",
        "conclusion": "In conclusion, {positionR}. Taking {shortA} together with {shortB}, this is the most reasonable view, because {rationale}."
       },
@@ -1628,7 +1628,7 @@ window.CALC_CONTENT = {
       ],
       "facts": [],
       "nuance": {
-       "A": "C6",
+       "A": "C1",
        "B": "C6"
       },
       "rules": {
@@ -1684,7 +1684,7 @@ window.CALC_CONTENT = {
       "extras": [],
       "facts": [],
       "nuance": {
-       "A": "C6",
+       "A": "C1",
        "B": "C6"
       },
       "rules": {
@@ -1749,7 +1749,7 @@ window.CALC_CONTENT = {
       ],
       "facts": [],
       "nuance": {
-       "A": "C6",
+       "A": "C1",
        "B": "C6"
       },
       "rules": {
