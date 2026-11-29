@@ -1261,6 +1261,7 @@
     if (!exam) {
       var pf = null;
       if (cfg.reviseVars && typeof cfg.reviseVars === 'object' && nKeys(cfg.reviseVars)) pf = { vars: cfg.reviseVars, from: 'revise' };
+      else if (cfg.calcVars && typeof cfg.calcVars === 'object' && nKeys(cfg.calcVars)) pf = { vars: cfg.calcVars, from: 'calc' };
       else if (global.Lab && global.Lab.castVars) {
         try { var cv = global.Lab.castVars(cfg.studentId, p.id); if (cv && cv.vars && nKeys(cv.vars)) pf = { vars: cv.vars, from: 'cast', at: cv.at || '', status: cv.status || '' }; } catch (e) { pf = null; }
       }
@@ -1279,6 +1280,7 @@
           if (fc) {
             fc.classList.remove('hidden');
             fc.innerHTML = pf.from === 'revise' ? '<b>Your plan from your first essay is filled in.</b> Change any box you like.'
+              : pf.from === 'calc' ? '<b>Your plan is filled in from your run of the Calculating Engine.</b> Now write the essay in your own frames: change any box you like.'
               : '<b>Your plan is filled in from your Workshop cast of this prompt' + esc(when) + (pf.status && pf.status !== 'complete' ? ', which you have not finished' : '') + '.</b> You planned it once: change any box you like.';
           }
         }

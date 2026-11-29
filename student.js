@@ -85,7 +85,10 @@
     orders: function () { return S.assignments || []; },
     practicePrompts: function () { return practicePrompts(); },
     explainLevel: function () { return explainLevel(); },
-    startWrite: function (cfg) { startWrite(cfg); }
+    startWrite: function (cfg) { startWrite(cfg); },
+    /* The Calculating Engine (calc.js, 29 Nov 2026): "Now write it yourself" and the Medium AI check */
+    openWriterAt: function (promptId, vars) { S.scrMode = 'essay'; startWrite({ promptId: promptId, uiMode: 'low', minutes: 40, kind: 'practice', calcVars: vars || null }); },
+    guideCheck: function (payload) { if (!api.guideCheck || !S.p) return null; payload.studentId = S.p.studentId; return api.guideCheck(payload); }
   };
   setInterval(function () {
     if (!S.p) return;
@@ -272,6 +275,7 @@
   function show(v) {
     clearTimeout(S.celebrateTimer);
     if (v !== 'lab' && window.Lab) window.Lab.leave();
+    if (v !== 'writer' && window.CalcRoom) window.CalcRoom.leave();
     $('#modal-slot').innerHTML = '';
     stopAllAudio();
     lsayStop();
@@ -1267,12 +1271,32 @@
   function promptCardBtn(pr, extra, attr) {
     return '<button class="pcard' + (extra || '') + '" ' + attr + '><span class="pcard-t">' + esc(pr.title) + '</span><span class="pcard-m"><span class="pill gold">' + esc(typeName(pr.type)) + '</span><span class="pill">' + esc(PR.domainName(pr.domain)) + '</span>' + (extra && extra.indexOf('done') >= 0 ? '' : '') + '</span><span class="pcard-r">' + esc(pr.text) + '</span></button>';
   }
+  function wireModes() {
+    $('#view-writer').querySelectorAll('[data-scrmode]').forEach(function (b) { b.addEventListener('click', function () {
+      if (b.dataset.scrmode === S.scrMode) return;
+      if (S.scrMode === 'calc' && window.CalcRoom && window.CalcRoom.running() && !confirm('Leave the program? This run will not be saved.')) return;
+      if (window.CalcRoom) window.CalcRoom.leave();
+      S.scrMode = b.dataset.scrmode; paintWriter();
+    }); });
+  }
   function paintWriter() {
     var p = S.p, done = {};
     (p.reports || []).forEach(function (r) { done[r.promptId] = (done[r.promptId] || 0) + 1; });
     var types = ['all'].concat(Object.keys(C.TYPES)), domains = ['all'].concat(Object.keys(C.DOMAINS));
     var GD = window.Guide, cur = S.uiMode === 'guided' ? 'low' : S.uiMode, lvl = cur === 'skeleton' ? 'low' : cur;
+    /* The Calculating Engine (29 Nov 2026): a second mode of the Scriptorium, open from Chapter 4 (with the Spellbook) */
+    var calcOpen = !!window.CalcRoom && visibleViews().indexOf('lab') >= 0;
+    if (S.scrMode === 'calc' && !calcOpen) S.scrMode = 'essay';
+    var modes = '<div class="cv-modes" role="tablist" aria-label="Scriptorium mode"><button type="button" role="tab" data-scrmode="essay" class="' + (S.scrMode !== 'calc' ? 'on' : '') + '"><b>Write an essay</b><small>one prompt, four paragraphs, four guidance levels</small></button>' +
+      (calcOpen ? '<button type="button" role="tab" data-scrmode="calc" class="' + (S.scrMode === 'calc' ? 'on' : '') + '"><b>The Calculating Engine</b><small>run the essay as a program: Ask → Look → Think → Write</small></button>' : '<button type="button" disabled><b>The Calculating Engine</b><small>opens with Chapter 4, the Spellbook</small></button>') + '</div>';
+    if (S.scrMode === 'calc') {
+      $('#view-writer').innerHTML = '<div class="sect-h"><div><h2>Scriptorium</h2><p>The Calculating Engine reads the prompt, follows your direction and fills the slots of your template for a Band 6, 7 or 8 target. You run it by hand, one decision at a time.</p></div></div>' + modes + '<div id="w-calc"></div>';
+      wireModes();
+      window.CalcRoom.mount($('#w-calc'), window.PCHost);
+      return;
+    }
     var html = '<div class="sect-h"><div><h2>Scriptorium</h2><p>One prompt, four paragraphs. Choose how much help you want. High guidance builds the essay with you one decision at a time; Medium asks the same questions and you write the answers; Low gives you the matrix, your spellbook frames and the boxes; Exam is a blank page and forty minutes. After you submit, the essay goes to T.Chris.</p></div></div>';
+    html += modes;
     html += roomNext('scr');
     html += '<div class="modechoice levels" role="radiogroup" aria-label="Guidance level">' + [['high', 'High guidance', 'every decision is a multiple-choice question; no clock'], ['medium', 'Medium guidance', 'the same questions, you write the answers; no clock'], ['low', 'Low guidance', 'the matrix, your frames and four boxes; 40 minutes'], ['exam', 'Exam mode', 'one page, no help, 40 minutes']].map(function (m) {
       return '<label><input type="radio" name="uim" value="' + m[0] + '"' + (lvl === m[0] ? ' checked' : '') + '> <span><b>' + m[1] + '</b><small>' + m[2] + '</small></span></label>';
@@ -1306,6 +1330,7 @@
       return '<button class="pcard' + (rec ? ' done' : '') + '" data-mock="' + m.id + '"><span class="pcard-t">' + esc(m.name) + '</span><span class="pcard-m"><span class="pill">' + (pr ? esc(typeName(pr.type)) : '') + '</span><span class="pill gold">' + m.minutes + ' min</span><span class="pill">' + m.level + '</span>' + (rec ? '<span class="pill good">sat</span>' : '') + '</span><span class="pcard-r">' + esc(m.blurb) + '</span></button>';
     }).join('') + '</div>';
     $('#view-writer').innerHTML = html;
+    wireModes();
     wireFolds($('#view-writer')); wireRoomNext($('#view-writer'));
     $('#w-live').addEventListener('click', function () { show('live'); });
     $('#view-writer').querySelectorAll('input[name=uim]').forEach(function (r) { r.addEventListener('change', function () { var sk = $('#w-skel'); S.uiMode = r.value === 'low' && sk && sk.checked ? 'skeleton' : r.value; paintWriter(); }); });
@@ -1349,7 +1374,7 @@
     show('write');
     S.write = W.mount(host, { prompt: cfg.promptId, mode: cfg.uiMode, cefr: cfg.cefr, minutes: cfg.minutes, tier: cfg.uiMode === 'low' || cfg.uiMode === 'skeleton' ? (cfg.cefr === 'C1' ? 'C1' : 'B2') : tier(), level: explainLevel(), studentId: S.p.studentId, share: myShare(), faultTags: topFaultTags(),
       /* revision (19 Oct 2026, contract with writer.js): the essay it revises, its weak Ward row (row id), her text and her keys */
-      revisionOf: cfg.revisionOf || '', reviseRow: cfg.reviseRow || '', reviseText: cfg.reviseText || null, reviseVars: cfg.reviseVars || null,
+      revisionOf: cfg.revisionOf || '', reviseRow: cfg.reviseRow || '', reviseText: cfg.reviseText || null, reviseVars: cfg.reviseVars || null, calcVars: cfg.calcVars || null,
       check: stepwise && cfg.uiMode === 'medium' && api.guideCheck ? function (payload) { payload.studentId = S.p.studentId; return api.guideCheck(payload); } : null,
       onResume: function (i, n) { toast('Welcome back: you are at step ' + (i + 1) + ' of ' + n + '. Your answers so far are kept.', 4000); },
       onQuit: function (info) { S.write = null; if (info && info.saved) toast('Saved on this device at step ' + info.step + ' of ' + info.of + '. Open the same prompt at the same level to go on.', 5000); show('writer'); },
