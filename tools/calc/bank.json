@@ -1,0 +1,1571 @@
+{
+  "meta": {
+    "title": "Task 2 program: language bank (LOOKUP table)",
+    "date": "2026-11-29",
+    "key": "LOOKUP(signal, variable, band, direction) -> { pattern, words[], grammar, example, never[] }",
+    "notes": [
+      "Mirrors METHOD.md section 5.0, cards 1-17.",
+      "direction \"*\" = any direction.",
+      "example \"\" = no sentence compiled in the pilot yet for this cell.",
+      "Wider word lists (head nouns by kind of event, domain kits, reference nouns, synonyms) are in METHOD.md 5.1-5.12 and DECODE; they are not in this file."
+    ]
+  },
+  "entries": [
+    {
+      "card": 1,
+      "signal": "type=DISCUSS",
+      "variable": "position",
+      "band": 6,
+      "direction": "D3 combine on stated terms",
+      "pattern": "{actor} should {verb1} and slowly {verb2}",
+      "words": [
+        "should",
+        "and",
+        "slowly",
+        "the dirtiest",
+        "the worst"
+      ],
+      "grammar": "present; one modal; two base verbs joined by \"and\"",
+      "example": "cities should improve their buses and trains and slowly remove the dirtiest cars",
+      "never": [
+        "both views have good points",
+        "it depends",
+        "must",
+        "all cars"
+      ]
+    },
+    {
+      "card": 1,
+      "signal": "type=DISCUSS",
+      "variable": "position",
+      "band": 7,
+      "direction": "D3 combine on stated terms",
+      "pattern": "{actor} should {verb1} while {verb2-ing}",
+      "words": [
+        "should",
+        "while",
+        "gradually",
+        "phasing out",
+        "the most polluting",
+        "the clearly harmful"
+      ],
+      "grammar": "\"while\" + -ing, same subject",
+      "example": "councils should invest in public transport while phasing out the dirtiest vehicles",
+      "never": [
+        "while + base verb",
+        "although ... but",
+        "should to"
+      ]
+    },
+    {
+      "card": 1,
+      "signal": "type=DISCUSS",
+      "variable": "position",
+      "band": 8,
+      "direction": "D3 combine on stated terms",
+      "pattern": "{actor} should {verb1} while {verb2-ing}, rather than {the prompt's total measure}",
+      "words": [
+        "should",
+        "while",
+        "rather than",
+        "outright",
+        "phase out",
+        "subsidising"
+      ],
+      "grammar": "\"rather than\" + base verb; the absolute word only after \"rather than\"",
+      "example": "city authorities should phase out the most polluting vehicles while expanding public transport, rather than ban cars outright",
+      "never": [
+        "may perhaps consider",
+        "a ban on all cars",
+        "it could be argued that both"
+      ]
+    },
+    {
+      "card": 2,
+      "signal": "type=DISCUSS",
+      "variable": "position",
+      "band": 6,
+      "direction": "D1/D2 favour one view",
+      "pattern": "{favoured value} is more important: {actor} should {verb}, but {help for those who lose}",
+      "words": [
+        "is more important",
+        "should",
+        "but",
+        "help"
+      ],
+      "grammar": "colon after the head; \"but\" joins two full clauses",
+      "example": "",
+      "never": [
+        "I agree with the first view",
+        "both are important"
+      ]
+    },
+    {
+      "card": 2,
+      "signal": "type=DISCUSS",
+      "variable": "position",
+      "band": 7,
+      "direction": "D1/D2 favour one view",
+      "pattern": "{favoured value} should come first: {actor} should {verb}, with exemptions for {people in the other side's Nuance}",
+      "words": [
+        "should come first",
+        "with exemptions for",
+        "who have no"
+      ],
+      "grammar": "\"with\" + noun phrase + relative clause",
+      "example": "cleaner air should come first: councils should close the busiest central streets to private cars, with exemptions for workers who have no other transport",
+      "never": [
+        "should come first, although the other view is also right"
+      ]
+    },
+    {
+      "card": 2,
+      "signal": "type=DISCUSS",
+      "variable": "position",
+      "band": 8,
+      "direction": "D1/D2 favour one view",
+      "pattern": "{favoured value} must take priority: {actor} should {verb}, provided that {safeguard}",
+      "words": [
+        "must take priority",
+        "provided that",
+        "exempt",
+        "those for whom"
+      ],
+      "grammar": "\"provided that\" + clause, present simple",
+      "example": "",
+      "never": [
+        "undeniably",
+        "the only solution",
+        "without exception"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 6,
+      "direction": "O2 disagree",
+      "pattern": "this idea is mostly wrong: {actor} should {A} instead of {B-ing}",
+      "words": [
+        "mostly",
+        "wrong",
+        "should",
+        "instead of"
+      ],
+      "grammar": "head clause (be + adjective), colon, actor + should + base verb; \"instead of\" + -ing",
+      "example": "this idea is mostly wrong: governments should keep fares low and improve services instead of ending fares",
+      "never": [
+        "I totally disagree",
+        "I completely disagree",
+        "I disagree to some extent",
+        "this is a bad idea"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 7,
+      "direction": "O2 disagree",
+      "pattern": "this policy is largely mistaken: {actor} should {A} rather than {B}",
+      "words": [
+        "largely",
+        "mistaken",
+        "should",
+        "rather than"
+      ],
+      "grammar": "\"rather than\" + base verb",
+      "example": "this policy is largely mistaken: governments should keep fares low and spend on frequency and coverage rather than abolish fares",
+      "never": [
+        "I totally disagree",
+        "the best solution",
+        "somewhat"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 8,
+      "direction": "O2 disagree",
+      "pattern": "this proposal is largely mistaken: {actor} should {A} rather than {B} entirely",
+      "words": [
+        "largely",
+        "mistaken",
+        "rather than",
+        "entirely",
+        "subsidise"
+      ],
+      "grammar": "the prompt's absolute word named after \"rather than\"",
+      "example": "this proposal is largely mistaken: governments should subsidise fares and invest in frequency and coverage rather than abolish fares entirely",
+      "never": [
+        "utterly misguided",
+        "I vehemently disagree"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 6,
+      "direction": "O1 agree",
+      "pattern": "this idea is mostly right: {actor} should {A}, because {B}",
+      "words": [
+        "mostly",
+        "right",
+        "should",
+        "because"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "I strongly agree with this statement",
+        "this is the best solution"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 7,
+      "direction": "O1 agree",
+      "pattern": "this policy is largely right: {actor} should {A}, although {B}",
+      "words": [
+        "largely",
+        "right",
+        "although"
+      ],
+      "grammar": "\"although\" + clause",
+      "example": "",
+      "never": [
+        "I totally agree"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 8,
+      "direction": "O1 agree",
+      "pattern": "this proposal is largely justified: {actor} should {A}, even though {B}",
+      "words": [
+        "largely",
+        "justified",
+        "even though"
+      ],
+      "grammar": "\"even though\" + clause",
+      "example": "",
+      "never": [
+        "undeniably correct"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 6,
+      "direction": "O3 partly agree",
+      "pattern": "this idea is only partly right: {part accepted}, but {part rejected}",
+      "words": [
+        "only partly",
+        "but"
+      ],
+      "grammar": "two full clauses joined by \"but\"",
+      "example": "",
+      "never": [
+        "I partly agree",
+        "more or less"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 7,
+      "direction": "O3 partly agree",
+      "pattern": "this policy is only partly right: {part accepted}, but {part rejected}",
+      "words": [
+        "only partly",
+        "but"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "somewhat",
+        "to some extent (with no \"what\")"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 8,
+      "direction": "O3 partly agree",
+      "pattern": "this proposal is justified only in part: {part accepted}, but {part rejected}",
+      "words": [
+        "only in part",
+        "but"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "to a certain degree"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 6,
+      "direction": "O4 agree with a condition",
+      "pattern": "this idea is right only if {condition}",
+      "words": [
+        "only if"
+      ],
+      "grammar": "\"only if\" + present simple",
+      "example": "",
+      "never": [
+        "it depends on the situation",
+        "maybe"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 7,
+      "direction": "O4 agree with a condition",
+      "pattern": "this policy is right only if {condition}",
+      "words": [
+        "only if",
+        "as long as"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "it depends"
+      ]
+    },
+    {
+      "card": 3,
+      "signal": "type=OPINION & extent=true",
+      "variable": "position",
+      "band": 8,
+      "direction": "O4 agree with a condition",
+      "pattern": "this proposal is justified only where {condition}",
+      "words": [
+        "only where",
+        "provided that"
+      ],
+      "grammar": "\"only where\" + clause",
+      "example": "",
+      "never": [
+        "in certain circumstances (unnamed)"
+      ]
+    },
+    {
+      "card": 4,
+      "signal": "type=ADVANTAGE",
+      "variable": "position",
+      "band": 6,
+      "direction": "A3 outweigh on a condition",
+      "pattern": "the advantages outweigh the disadvantages if {condition 1} and {condition 2}",
+      "words": [
+        "outweigh",
+        "if"
+      ],
+      "grammar": "plural subject + base form; present simple after \"if\"",
+      "example": "the advantages outweigh the disadvantages if videos are kept for a short time and few people can see them",
+      "never": [
+        "the advantages may outweigh",
+        "there are advantages and disadvantages",
+        "outweight",
+        "overweigh"
+      ]
+    },
+    {
+      "card": 4,
+      "signal": "type=ADVANTAGE",
+      "variable": "position",
+      "band": 7,
+      "direction": "A3 outweigh on a condition",
+      "pattern": "the advantages outweigh the disadvantages, as long as {passive clause} and {passive clause}",
+      "words": [
+        "outweigh",
+        "as long as",
+        "only briefly",
+        "tightly"
+      ],
+      "grammar": "present simple passive in the condition; no \"will\"",
+      "example": "the advantages outweigh the disadvantages, as long as footage is kept only briefly and access to it is tightly controlled",
+      "never": [
+        "may outweigh",
+        "will be kept"
+      ]
+    },
+    {
+      "card": 4,
+      "signal": "type=ADVANTAGE",
+      "variable": "position",
+      "band": 8,
+      "direction": "A3 outweigh on a condition",
+      "pattern": "the advantages outweigh the disadvantages, provided that {passive clause} and {passive clause}",
+      "words": [
+        "outweigh",
+        "provided that",
+        "retained",
+        "tightly controlled"
+      ],
+      "grammar": "as above",
+      "example": "the advantages outweigh the disadvantages, provided that footage is retained briefly and access to it is tightly controlled",
+      "never": [
+        "far outweigh in every case"
+      ]
+    },
+    {
+      "card": 4,
+      "signal": "type=ADVANTAGE",
+      "variable": "position",
+      "band": 6,
+      "direction": "A1 advantages heavier",
+      "pattern": "the advantages are clearly greater than the disadvantages",
+      "words": [
+        "clearly",
+        "greater than"
+      ],
+      "grammar": "comparative",
+      "example": "",
+      "never": [
+        "totally"
+      ]
+    },
+    {
+      "card": 4,
+      "signal": "type=ADVANTAGE",
+      "variable": "position",
+      "band": 7,
+      "direction": "A1 advantages heavier",
+      "pattern": "the advantages clearly outweigh the disadvantages",
+      "words": [
+        "clearly",
+        "outweigh"
+      ],
+      "grammar": "plural subject + base form",
+      "example": "",
+      "never": [
+        "outweighs"
+      ]
+    },
+    {
+      "card": 4,
+      "signal": "type=ADVANTAGE",
+      "variable": "position",
+      "band": 8,
+      "direction": "A1 advantages heavier",
+      "pattern": "the benefits clearly outweigh the costs",
+      "words": [
+        "benefits",
+        "costs",
+        "clearly"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "far outweigh in every case"
+      ]
+    },
+    {
+      "card": 4,
+      "signal": "type=ADVANTAGE",
+      "variable": "position",
+      "band": 6,
+      "direction": "A2 disadvantages heavier",
+      "pattern": "the disadvantages are greater than the advantages, because {clause}",
+      "words": [
+        "greater than",
+        "because"
+      ],
+      "grammar": "comparative + reason clause",
+      "example": "",
+      "never": [
+        "this development is bad"
+      ]
+    },
+    {
+      "card": 4,
+      "signal": "type=ADVANTAGE",
+      "variable": "position",
+      "band": 7,
+      "direction": "A2 disadvantages heavier",
+      "pattern": "the disadvantages outweigh the advantages, because {clause}",
+      "words": [
+        "outweigh",
+        "because"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "is bad"
+      ]
+    },
+    {
+      "card": 4,
+      "signal": "type=ADVANTAGE",
+      "variable": "position",
+      "band": 8,
+      "direction": "A2 disadvantages heavier",
+      "pattern": "the costs outweigh the benefits, since {clause}",
+      "words": [
+        "costs",
+        "benefits",
+        "since"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "is detrimental in all respects"
+      ]
+    },
+    {
+      "card": 5,
+      "signal": "type=PROBLEM",
+      "variable": "position",
+      "band": 6,
+      "direction": "P order of measures",
+      "pattern": "{actors} must first {verb1} and then {verb2}",
+      "words": [
+        "must",
+        "first",
+        "and then",
+        "each"
+      ],
+      "grammar": "must + base verb; \"first ... then\"",
+      "example": "governments and universities must first plan courses around the jobs that exist and then add work practice to each course",
+      "never": [
+        "the government should solve this problem",
+        "could maybe"
+      ]
+    },
+    {
+      "card": 5,
+      "signal": "type=PROBLEM",
+      "variable": "position",
+      "band": 7,
+      "direction": "P order of measures",
+      "pattern": "{actors} must {verb1} and {verb2}, with {measure 2}",
+      "words": [
+        "must",
+        "according to",
+        "with a ... for"
+      ],
+      "grammar": "must + two base verbs",
+      "example": "governments and universities must fund places and design courses according to where the jobs are, with a placement for every student",
+      "never": [
+        "measures should be taken",
+        "a solution that matches no cause"
+      ]
+    },
+    {
+      "card": 5,
+      "signal": "type=PROBLEM",
+      "variable": "position",
+      "band": 8,
+      "direction": "P order of measures",
+      "pattern": "{actors} must first {verb1}, and then {verb2}",
+      "words": [
+        "must first",
+        "and then",
+        "align ... with",
+        "build ... into"
+      ],
+      "grammar": "must + base; comma before \"and then\"",
+      "example": "governments and universities must first align places and curricula with labour-market demand, and then build a work placement into each course",
+      "never": [
+        "it is imperative that",
+        "a multi-pronged approach",
+        "could"
+      ]
+    },
+    {
+      "card": 6,
+      "signal": "type=TWOPART & evaluative question",
+      "variable": "position",
+      "band": 6,
+      "direction": "T2 negative",
+      "pattern": "this {move} is mostly bad for {scope}, even if it helps {who}",
+      "words": [
+        "mostly",
+        "bad for",
+        "even if"
+      ],
+      "grammar": "be + adjective; present simple",
+      "example": "this move is mostly bad for the country, even if it helps the young people who leave",
+      "never": [
+        "it has both positive and negative sides",
+        "it might be negative",
+        "a bad thing"
+      ]
+    },
+    {
+      "card": 6,
+      "signal": "type=TWOPART & evaluative question",
+      "variable": "position",
+      "band": 7,
+      "direction": "T2 negative",
+      "pattern": "this {movement} is a negative development overall, although it benefits {who}",
+      "words": [
+        "a negative development",
+        "overall",
+        "although"
+      ],
+      "grammar": "a + adjective + development",
+      "example": "",
+      "never": [
+        "it might be negative"
+      ]
+    },
+    {
+      "card": 6,
+      "signal": "type=TWOPART & evaluative question",
+      "variable": "position",
+      "band": 8,
+      "direction": "T2 negative",
+      "pattern": "this {movement} is, on balance, a negative development for {scope}, even though it rewards {who}",
+      "words": [
+        "on balance",
+        "for the nation",
+        "even though",
+        "rewards"
+      ],
+      "grammar": "the scope reworded; \"even though\" + clause",
+      "example": "this movement is, on balance, a negative development for the nation, even though it rewards many who leave",
+      "never": [
+        "unequivocally detrimental"
+      ]
+    },
+    {
+      "card": 6,
+      "signal": "type=TWOPART & evaluative question",
+      "variable": "position",
+      "band": 6,
+      "direction": "T1 positive",
+      "pattern": "this {change} is mostly good for {scope}, if {condition}",
+      "words": [
+        "mostly",
+        "good for",
+        "if"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "it is totally positive"
+      ]
+    },
+    {
+      "card": 6,
+      "signal": "type=TWOPART & evaluative question",
+      "variable": "position",
+      "band": 7,
+      "direction": "T1 positive",
+      "pattern": "this {change} is a positive development overall, as long as {condition}",
+      "words": [
+        "overall",
+        "as long as"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "progress cannot be stopped"
+      ]
+    },
+    {
+      "card": 6,
+      "signal": "type=TWOPART & evaluative question",
+      "variable": "position",
+      "band": 8,
+      "direction": "T1 positive",
+      "pattern": "this {change} is, on balance, a positive development for {scope}, provided that {condition}",
+      "words": [
+        "on balance",
+        "provided that"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "an unqualified good"
+      ]
+    },
+    {
+      "card": 6,
+      "signal": "type=TWOPART & evaluative question",
+      "variable": "position",
+      "band": 6,
+      "direction": "T3 mixed, with a condition",
+      "pattern": "this {change} is good for {A} but bad for {B} unless {condition}",
+      "words": [
+        "but",
+        "unless"
+      ],
+      "grammar": "\"unless\" + present simple",
+      "example": "",
+      "never": [
+        "it depends",
+        "there are two sides"
+      ]
+    },
+    {
+      "card": 6,
+      "signal": "type=TWOPART & evaluative question",
+      "variable": "position",
+      "band": 7,
+      "direction": "T3 mixed, with a condition",
+      "pattern": "this {change} benefits {A} but harms {B} unless {condition}",
+      "words": [
+        "benefits",
+        "harms",
+        "unless"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "it depends"
+      ]
+    },
+    {
+      "card": 6,
+      "signal": "type=TWOPART & evaluative question",
+      "variable": "position",
+      "band": 8,
+      "direction": "T3 mixed, with a condition",
+      "pattern": "this {change} serves {A} at the expense of {B} unless {condition}",
+      "words": [
+        "serves",
+        "at the expense of",
+        "unless"
+      ],
+      "grammar": "as above",
+      "example": "",
+      "never": [
+        "a double-edged sword"
+      ]
+    },
+    {
+      "card": 7,
+      "signal": "absolute.word in {entirely, completely, fully, outright}",
+      "variable": "nuance (on that side)",
+      "band": 6,
+      "direction": "*",
+      "pattern": "real {noun} needs {noun}, and {what goes wrong}",
+      "words": [
+        "real",
+        "needs",
+        "and",
+        "from an early age"
+      ],
+      "grammar": "present simple; two clauses joined by \"and\"",
+      "example": "real choice needs good information, and adverts shape what children like from an early age",
+      "never": [
+        "always",
+        "never",
+        "nobody is free",
+        "but"
+      ]
+    },
+    {
+      "card": 7,
+      "signal": "absolute.word in {entirely, completely, fully, outright}",
+      "variable": "nuance (on that side)",
+      "band": 7,
+      "direction": "*",
+      "pattern": "real {noun} depends on {noun}, while {what goes wrong}",
+      "words": [
+        "depends on",
+        "while",
+        "only when",
+        "as long as",
+        "unless"
+      ],
+      "grammar": "present simple; \"while\" for contrast",
+      "example": "real choice depends on good information, while advertising shapes taste from early childhood",
+      "never": [
+        "definitely",
+        "obviously",
+        "yet"
+      ]
+    },
+    {
+      "card": 7,
+      "signal": "absolute.word in {entirely, completely, fully, outright}",
+      "variable": "nuance (on that side)",
+      "band": 8,
+      "direction": "*",
+      "pattern": "a {noun} is {adjective} only where {clause}, and {passive clause}",
+      "words": [
+        "only where",
+        "only when",
+        "provided that",
+        "are shaped by"
+      ],
+      "grammar": "\"only where\" + clause; one passive",
+      "example": "a choice is free only where the chooser is informed, and tastes are shaped by advertising from early childhood",
+      "never": [
+        "presupposes",
+        "conditioned by marketing",
+        "in no way"
+      ]
+    },
+    {
+      "card": 8,
+      "signal": "total measure (ban, abolish, replace) or absolute.word in {all, every, everyone, wherever}",
+      "variable": "nuance (on that side)",
+      "band": 6,
+      "direction": "*",
+      "pattern": "a full {noun} {verb} {people} who have no {noun} | too much {noun} leads to {harm}",
+      "words": [
+        "a full",
+        "too much",
+        "who have no",
+        "leads to"
+      ],
+      "grammar": "present simple",
+      "example": "a full ban hurts workers who have no good bus or train",
+      "never": [
+        "all workers",
+        "everyone suffers",
+        "a ban is bad"
+      ]
+    },
+    {
+      "card": 8,
+      "signal": "total measure (ban, abolish, replace) or absolute.word in {all, every, everyone, wherever}",
+      "variable": "nuance (on that side)",
+      "band": 7,
+      "direction": "*",
+      "pattern": "a full {noun} creates problems for {people} with no {noun} | unlimited {noun} builds up into {harm}",
+      "words": [
+        "a full",
+        "a total",
+        "unlimited",
+        "with no",
+        "creates problems for"
+      ],
+      "grammar": "present simple; \"with no\" + noun phrase",
+      "example": "a full ban creates problems for workers with no good bus or train service",
+      "never": [
+        "cannot work at all",
+        "completely useless"
+      ]
+    },
+    {
+      "card": 8,
+      "signal": "total measure (ban, abolish, replace) or absolute.word in {all, every, everyone, wherever}",
+      "variable": "nuance (on that side)",
+      "band": 8,
+      "direction": "*",
+      "pattern": "an outright {noun} would {verb} {people} for whom no {noun} is available | unrestricted {noun} tends to produce {harm}",
+      "words": [
+        "an outright",
+        "unrestricted",
+        "would",
+        "tends to",
+        "strand",
+        "for whom"
+      ],
+      "grammar": "would + base verb; \"for whom\" relative clause",
+      "example": "an outright ban would strand commuters for whom no bus or train is available",
+      "never": [
+        "abandons",
+        "compounding gridlock",
+        "inevitably"
+      ]
+    },
+    {
+      "card": 9,
+      "signal": "actors.doer = governments",
+      "variable": "position (subject)",
+      "band": 6,
+      "direction": "*",
+      "pattern": "{actor} + should / must + base verb",
+      "words": [
+        "governments",
+        "the government",
+        "cities"
+      ],
+      "grammar": "plural subject + modal + base verb",
+      "example": "cities should improve their buses and trains and slowly remove the dirtiest cars",
+      "never": [
+        "the country",
+        "leaders",
+        "politicians",
+        "they"
+      ]
+    },
+    {
+      "card": 9,
+      "signal": "actors.doer = governments",
+      "variable": "position (subject)",
+      "band": 7,
+      "direction": "*",
+      "pattern": "{actor} + should / must + base verb",
+      "words": [
+        "governments",
+        "the state",
+        "councils"
+      ],
+      "grammar": "as above",
+      "example": "councils should invest in public transport while phasing out the dirtiest vehicles",
+      "never": [
+        "the country",
+        "the authority"
+      ]
+    },
+    {
+      "card": 9,
+      "signal": "actors.doer = governments",
+      "variable": "position (subject)",
+      "band": 8,
+      "direction": "*",
+      "pattern": "{actor} + should / must + base verb",
+      "words": [
+        "governments",
+        "policymakers",
+        "city authorities",
+        "cities"
+      ],
+      "grammar": "as above",
+      "example": "city authorities should phase out the most polluting vehicles while expanding public transport, rather than ban cars outright",
+      "never": [
+        "municipalities",
+        "mayors"
+      ]
+    },
+    {
+      "card": 10,
+      "signal": "plural.causes = true",
+      "variable": "nuanceA",
+      "band": 6,
+      "direction": "*",
+      "pattern": "a second cause is that {clause}",
+      "words": [
+        "a second cause is that"
+      ],
+      "grammar": "\"that\" + full clause; present simple",
+      "example": "a second cause is that students pick a course years before they know which jobs will exist",
+      "never": [
+        "Secondly,",
+        "Another reason,",
+        "many causes"
+      ]
+    },
+    {
+      "card": 10,
+      "signal": "plural.causes = true",
+      "variable": "nuanceA",
+      "band": 7,
+      "direction": "*",
+      "pattern": "a second cause is that {clause}",
+      "words": [
+        "a second cause is that"
+      ],
+      "grammar": "as above",
+      "example": "a second cause is that families choose a course years before they can see which jobs will exist",
+      "never": [
+        "Moreover,",
+        "In addition,"
+      ]
+    },
+    {
+      "card": 10,
+      "signal": "plural.causes = true",
+      "variable": "nuanceA",
+      "band": 8,
+      "direction": "*",
+      "pattern": "{subject} must {verb} when they cannot yet {verb} (after the frame's \"A second factor makes matters worse:\")",
+      "words": [
+        "must",
+        "when",
+        "cannot yet"
+      ],
+      "grammar": "plain clause; the frame names the second factor",
+      "example": "families must choose a course when they cannot yet see which jobs will exist",
+      "never": [
+        "Furthermore,",
+        "a plethora of factors"
+      ]
+    },
+    {
+      "card": 10,
+      "signal": "plural.measures = true",
+      "variable": "extra sentence after nuanceB",
+      "band": 6,
+      "direction": "*",
+      "pattern": "This is why a second measure is needed: {clause}.",
+      "words": [
+        "This is why",
+        "a second measure"
+      ],
+      "grammar": "colon + clause",
+      "example": "This is why a second measure is needed: work experience lets students see real jobs early.",
+      "never": [
+        "Secondly,",
+        "a measure that answers no cause"
+      ]
+    },
+    {
+      "card": 10,
+      "signal": "plural.measures = true",
+      "variable": "extra sentence after nuanceB",
+      "band": 7,
+      "direction": "*",
+      "pattern": "This is why the second measure matters: {clause}.",
+      "words": [
+        "This is why",
+        "the second measure"
+      ],
+      "grammar": "as above",
+      "example": "This is why the second measure matters: placements show students real jobs early.",
+      "never": [
+        "Moreover,"
+      ]
+    },
+    {
+      "card": 10,
+      "signal": "plural.measures = true",
+      "variable": "extra sentence after nuanceB",
+      "band": 8,
+      "direction": "*",
+      "pattern": "Hence the second measure: {clause}.",
+      "words": [
+        "Hence",
+        "the second measure"
+      ],
+      "grammar": "\"Hence\" + noun phrase + colon",
+      "example": "Hence the second measure: a placement lets students test a career before it is too late to change.",
+      "never": [
+        "Furthermore,"
+      ]
+    },
+    {
+      "card": 11,
+      "signal": "mechanism.direction = less",
+      "variable": "mechanism",
+      "band": 6,
+      "direction": "*",
+      "pattern": "{verb-ing} {thing} that {people} {verb} | making {X} cost more so people buy less of it",
+      "words": [
+        "cutting",
+        "making ... cost more",
+        "so",
+        "less"
+      ],
+      "grammar": "-ing phrase; \"so\" + clause",
+      "example": "cutting the fumes that people breathe in busy streets",
+      "never": [
+        "by cutting",
+        "a cut in fumes",
+        "make pollution less"
+      ]
+    },
+    {
+      "card": 11,
+      "signal": "mechanism.direction = less",
+      "variable": "mechanism",
+      "band": 7,
+      "direction": "*",
+      "pattern": "{verb-ing} {thing} {relative clause} | making {X} cost more until people clearly buy less of them",
+      "words": [
+        "cutting",
+        "reducing",
+        "until",
+        "clearly"
+      ],
+      "grammar": "-ing + relative clause; \"until\" + clause",
+      "example": "making unhealthy products cost more until people clearly buy less of them",
+      "never": [
+        "curtailing",
+        "reduce (base form)",
+        "because it reduces"
+      ]
+    },
+    {
+      "card": 11,
+      "signal": "mechanism.direction = less",
+      "variable": "mechanism",
+      "band": 8,
+      "direction": "*",
+      "pattern": "{verb-ing} {exact noun} from {place} | raising the price of {X} until {buyers} buy noticeably fewer of them",
+      "words": [
+        "removing",
+        "reducing",
+        "raising the price of",
+        "until",
+        "noticeably"
+      ],
+      "grammar": "-ing; \"fewer\" with countable nouns",
+      "example": "raising the price of unhealthy products until shoppers buy noticeably fewer of them",
+      "never": [
+        "the marginal cost",
+        "measurably shifts",
+        "sharply reducing"
+      ]
+    },
+    {
+      "card": 12,
+      "signal": "mechanism.direction = moved",
+      "variable": "mechanism",
+      "band": 6,
+      "direction": "*",
+      "pattern": "{verb-ing} {who} while {who else} {verb} | paying for {A} instead of {B}",
+      "words": [
+        "bringing",
+        "pulling",
+        "paying for",
+        "while",
+        "instead of"
+      ],
+      "grammar": "-ing phrase",
+      "example": "bringing walkers onto buses while drivers, who care about time, keep driving",
+      "never": [
+        "every student",
+        "attract (base form)"
+      ]
+    },
+    {
+      "card": 12,
+      "signal": "mechanism.direction = moved",
+      "variable": "mechanism",
+      "band": 7,
+      "direction": "*",
+      "pattern": "attracting {A} while leaving {B}, who ..., unmoved | spending the budget on {A} rather than on {B}",
+      "words": [
+        "attracting",
+        "leaving ... unmoved",
+        "spending ... on",
+        "directing ... towards",
+        "rather than on"
+      ],
+      "grammar": "non-defining \"who\" clause between commas; parallel \"on ... rather than on ...\"",
+      "example": "attracting people who already walk or cycle while leaving drivers, who care more about time than money, unmoved",
+      "never": [
+        "every ambitious school leaver",
+        "really exist"
+      ]
+    },
+    {
+      "card": 12,
+      "signal": "mechanism.direction = moved",
+      "variable": "mechanism",
+      "band": 8,
+      "direction": "*",
+      "pattern": "drawing / steering / channelling {A} to {B}",
+      "words": [
+        "attracting",
+        "drawing",
+        "steering",
+        "channelling",
+        "rather than for"
+      ],
+      "grammar": "as above",
+      "example": "channelling students into courses chosen for prestige rather than for the vacancies that exist",
+      "never": [
+        "funnelling the entirety of",
+        "on the basis of prestige rather than of"
+      ]
+    },
+    {
+      "card": 13,
+      "signal": "example.status != checked fact",
+      "variable": "example",
+      "band": 6,
+      "direction": "*",
+      "pattern": "a {place} where {present simple} | {place}, where {subject} often {verb}",
+      "words": [
+        "a city where",
+        "a parent who",
+        "often",
+        "once"
+      ],
+      "grammar": "present simple in the \"where\" clause",
+      "example": "station car parks, where thieves often stay away once cameras go up",
+      "never": [
+        "in many cities",
+        "research shows",
+        "a percentage",
+        "crime fell"
+      ]
+    },
+    {
+      "card": 13,
+      "signal": "example.status != checked fact",
+      "variable": "example",
+      "band": 7,
+      "direction": "*",
+      "pattern": "a {place} whose {noun} {present simple} while ... | {place}, where {noun} tends to {verb} once ...",
+      "words": [
+        "a city whose",
+        "tends to",
+        "once",
+        "hardly"
+      ],
+      "grammar": "\"whose\"; \"tends to\" + base verb",
+      "example": "a city whose free buses fill with former pedestrians while its car traffic hardly changes",
+      "never": [
+        "rose sharply",
+        "studies have proved",
+        "around the world"
+      ]
+    },
+    {
+      "card": 13,
+      "signal": "example.status != checked fact",
+      "variable": "example",
+      "band": 8,
+      "direction": "*",
+      "pattern": "the {named kind}, which {present simple} | the same hypothetical with an exact verb",
+      "words": [
+        "the ..., which",
+        "tends to",
+        "barely",
+        "once"
+      ],
+      "grammar": "singular generic \"the\"; non-defining \"which\"",
+      "example": "the low-emission zone, which bars the most polluting engines from central districts",
+      "never": [
+        "has been conclusively demonstrated",
+        "an unchecked figure"
+      ]
+    },
+    {
+      "card": 14,
+      "signal": "tension = who pays (individual-collective)",
+      "variable": "nuance",
+      "band": 6,
+      "direction": "*",
+      "pattern": "these {noun} take a bigger part of {group's} {noun}",
+      "words": [
+        "these",
+        "a bigger part of",
+        "poor families"
+      ],
+      "grammar": "present simple",
+      "example": "these taxes take a bigger part of poor families' money",
+      "never": [
+        "all poor people",
+        "the poors",
+        "unfair"
+      ]
+    },
+    {
+      "card": 14,
+      "signal": "tension = who pays (individual-collective)",
+      "variable": "nuance",
+      "band": 7,
+      "direction": "*",
+      "pattern": "these {noun} take a much larger share of {noun} from {group}",
+      "words": [
+        "a much larger share of",
+        "the poorest families"
+      ],
+      "grammar": "present simple",
+      "example": "these taxes take a much larger share of income from the poorest families",
+      "never": [
+        "a lot more",
+        "regressive"
+      ]
+    },
+    {
+      "card": 14,
+      "signal": "tension = who pays (individual-collective)",
+      "variable": "nuance",
+      "band": 8,
+      "direction": "*",
+      "pattern": "such a {noun} tends to take a larger share of {noun} from {group}",
+      "words": [
+        "such a",
+        "tends to",
+        "the poorest households"
+      ],
+      "grammar": "\"tends to\" + base verb",
+      "example": "such a tax tends to take a larger share of income from the poorest households",
+      "never": [
+        "extracting a disproportionate share",
+        "invariably"
+      ]
+    },
+    {
+      "card": 15,
+      "signal": "type=ADVANTAGE (how far the harm can be managed)",
+      "variable": "nuanceB",
+      "band": 6,
+      "direction": "*",
+      "pattern": "strict rules on {noun clause} and {noun clause} reduce the danger",
+      "words": [
+        "strict rules on",
+        "how long",
+        "who may",
+        "reduce"
+      ],
+      "grammar": "long plural subject + plural verb",
+      "example": "strict rules on how long video is kept and who may see it reduce the danger",
+      "never": [
+        "solve the problem completely",
+        "there is no danger"
+      ]
+    },
+    {
+      "card": 15,
+      "signal": "type=ADVANTAGE (how far the harm can be managed)",
+      "variable": "nuanceB",
+      "band": 7,
+      "direction": "*",
+      "pattern": "strict limits on {noun clause} and {noun clause} remove much of the danger",
+      "words": [
+        "strict limits on",
+        "remove much of"
+      ],
+      "grammar": "as above",
+      "example": "strict limits on how long footage is kept and who may see it remove much of the danger",
+      "never": [
+        "remove all the danger"
+      ]
+    },
+    {
+      "card": 15,
+      "signal": "type=ADVANTAGE (how far the harm can be managed)",
+      "variable": "nuanceB",
+      "band": 8,
+      "direction": "*",
+      "pattern": "strict limits on {noun clause} and {noun clause} remove much of the danger",
+      "words": [
+        "strict limits on",
+        "retained",
+        "view",
+        "remove much of"
+      ],
+      "grammar": "as above",
+      "example": "strict limits on how long footage is retained and who may view it remove much of the danger",
+      "never": [
+        "eliminate",
+        "fully mitigate"
+      ]
+    },
+    {
+      "card": 15,
+      "signal": "nuance pattern = offset",
+      "variable": "nuance",
+      "band": 6,
+      "direction": "*",
+      "pattern": "{A} and {B} partly make up for this",
+      "words": [
+        "partly",
+        "make up for"
+      ],
+      "grammar": "plural subject + base verb",
+      "example": "money sent home and skills brought back partly make up for this",
+      "never": [
+        "totally"
+      ]
+    },
+    {
+      "card": 15,
+      "signal": "nuance pattern = offset",
+      "variable": "nuance",
+      "band": 7,
+      "direction": "*",
+      "pattern": "{A} and {B} partly make up for the loss",
+      "words": [
+        "partly",
+        "make up for"
+      ],
+      "grammar": "as above",
+      "example": "the money migrants send home and the skills some eventually bring back partly make up for the loss",
+      "never": [
+        "totally compensate"
+      ]
+    },
+    {
+      "card": 15,
+      "signal": "nuance pattern = offset",
+      "variable": "nuance",
+      "band": 8,
+      "direction": "*",
+      "pattern": "{A} and {B} partly offset the loss",
+      "words": [
+        "partly",
+        "offset"
+      ],
+      "grammar": "as above",
+      "example": "the money migrants send home and the skills some eventually bring back partly offset the loss",
+      "never": [
+        "negate",
+        "fully mitigate"
+      ]
+    },
+    {
+      "card": 16,
+      "signal": "position is written",
+      "variable": "rationale",
+      "band": 6,
+      "direction": "*",
+      "pattern": "good {noun} must {A} and {B} | {X} is only real when {clause}",
+      "words": [
+        "good ... must",
+        "only ... when",
+        "not just"
+      ],
+      "grammar": "present simple; a general subject",
+      "example": "good city rules must protect the air and let people travel",
+      "never": [
+        "because",
+        "a new example",
+        "a statistic"
+      ]
+    },
+    {
+      "card": 16,
+      "signal": "position is written",
+      "variable": "rationale",
+      "band": 7,
+      "direction": "*",
+      "pattern": "{X} only means something when {clause} | {A} can be controlled, while {B}",
+      "words": [
+        "has to",
+        "only ... when",
+        "while",
+        "not just when"
+      ],
+      "grammar": "present simple; \"while\" for contrast",
+      "example": "choice only means something when a cheap and healthy option is actually available nearby",
+      "never": [
+        "since",
+        "in my opinion"
+      ]
+    },
+    {
+      "card": 16,
+      "signal": "position is written",
+      "variable": "rationale",
+      "band": 8,
+      "direction": "*",
+      "pattern": "{X} is {adjective} only where {clause} | neither {A} nor {B} {verb} both",
+      "words": [
+        "only where",
+        "not merely when",
+        "neither ... nor",
+        "still worth having when"
+      ],
+      "grammar": "present simple",
+      "example": "a city owes its residents both clean air and the means to move, and neither an outright ban nor unrestricted driving provides both",
+      "never": [
+        "which the market has not supplied",
+        "the only way"
+      ]
+    },
+    {
+      "card": 17,
+      "signal": "extra sentence follows an action",
+      "variable": "extra sentence (opener)",
+      "band": 6,
+      "direction": "*",
+      "pattern": "Doing so {verb} ...",
+      "words": [
+        "Doing so",
+        "In this way,"
+      ],
+      "grammar": "reference phrase first; no linker",
+      "example": "Doing so turns a fast-food meal from a daily habit into a treat.",
+      "never": [
+        "Moreover,",
+        "Also,",
+        "It (after two nouns)"
+      ]
+    },
+    {
+      "card": 17,
+      "signal": "extra sentence follows an action",
+      "variable": "extra sentence (opener)",
+      "band": 7,
+      "direction": "*",
+      "pattern": "Doing so {verb} ...",
+      "words": [
+        "Doing so",
+        "In this way,"
+      ],
+      "grammar": "as above",
+      "example": "Doing so turns a fast-food meal from a daily habit into a treat.",
+      "never": [
+        "Moreover,",
+        "In addition,"
+      ]
+    },
+    {
+      "card": 17,
+      "signal": "extra sentence follows an action",
+      "variable": "extra sentence (opener)",
+      "band": 8,
+      "direction": "*",
+      "pattern": "Doing so is likely to {verb} ...",
+      "words": [
+        "Doing so",
+        "is likely to"
+      ],
+      "grammar": "reference + hedge",
+      "example": "Doing so is likely to mean fewer breathing problems for residents.",
+      "never": [
+        "Furthermore,"
+      ]
+    },
+    {
+      "card": 17,
+      "signal": "extra sentence follows a ban",
+      "variable": "extra sentence (opener)",
+      "band": 6,
+      "direction": "*",
+      "pattern": "Such a ban could {verb} ...",
+      "words": [
+        "Such a ban",
+        "could"
+      ],
+      "grammar": "\"such\" + a + noun",
+      "example": "Such a ban could leave a nurse on a night shift with no way to get to the hospital.",
+      "never": [
+        "Such ban",
+        "This ban policy"
+      ]
+    },
+    {
+      "card": 17,
+      "signal": "extra sentence follows a ban",
+      "variable": "extra sentence (opener)",
+      "band": 7,
+      "direction": "*",
+      "pattern": "Such a ban could {verb} ...",
+      "words": [
+        "Such a ban",
+        "could"
+      ],
+      "grammar": "as above",
+      "example": "Such a ban could leave a nurse on a night shift with no way to reach the hospital.",
+      "never": [
+        "Such ban"
+      ]
+    },
+    {
+      "card": 17,
+      "signal": "extra sentence follows a ban",
+      "variable": "extra sentence (opener)",
+      "band": 8,
+      "direction": "*",
+      "pattern": "Such a ban might {verb} ...",
+      "words": [
+        "Such a ban",
+        "might"
+      ],
+      "grammar": "as above",
+      "example": "Such a ban might leave a nurse on a night shift with no means of reaching the hospital.",
+      "never": [
+        "Such ban"
+      ]
+    }
+  ]
+}

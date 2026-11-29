@@ -1,0 +1,515 @@
+SELF-TEST · Task 2 program pilot (Fable 5.2, WS1) · run 2026-11-29
+Tool: Writer.preflight(text, prompt, {share, practice:true}) from a scratch copy of pegasus028/ielts-wt2 (/tmp/fable-wt2), loaded in Node vm exactly as tools/guide-test.js loads it
+(content.js, prompts.js, prompts-2.js, prompts-levels.js, template.js, lab-content.js, models.js, prompts-mock.js, writer.js, guide-index.js, guide.js). The checker was not changed.
+Practice share: Band 6 = 0.5 (B1 on the B2 Universal template) · Band 7 = 0.4 · Band 8 = 0.4.
+Also run on every essay: Writer.checkThesis (last sentence of paragraph 1), Writer.checkBody (both bodies), longest run copied from the prompt (guide-test.js method),
+long words (9+ letters, guide-test.js method), my own frame-word share (frame words / essay words: the Ward only counts template.js frames, so it under-reads the Band 8 lines),
+my wider linker list (adds yet, even so, still, ultimately, for example ... to the Ward list), P4 overlap (share of the restated Position's content words already in the paragraph-1 Position; "fresh words" = 50% or less),
+and the slot-shape tests of METHOD.md section 6.
+
+SUMMARY · 18 pilot essays (the essays in pilot.json)
+
+prompt                band words paragraphs   red amber Ward share % frame share % linker-first refs copied run long % P4 overlap % shape fails
+p-cars-city           6    268   43/82/96/47  0   0     16           25            3/14         3    5          3      8            0          
+p-cars-city           7    274   44/87/96/47  0   0     16           25            3/14         3    4          6.5    0            0          
+p-cars-city           8    288   45/101/89/53 0   0     8            25            0/16         2    5          10.4   17           0          
+p-fast-food-tax       6    269   45/90/86/48  0   0     14           25            3/14         2    3          5.2    40           0          
+p-fast-food-tax       7    276   49/85/90/52  0   0     14           25            3/13         2    4          6.5    33           0          
+p-fast-food-tax       8    276   39/95/107/35 0   0     8            26            0/15         2    3          10.1   38           0          
+p-cctv-everywhere     6    278   50/80/93/55  0   0     14           24            3/14         2    3          2.9    10           0          
+p-cctv-everywhere     7    280   52/85/87/56  0   0     14           24            3/13         2    3          6.4    0            0          
+p-cctv-everywhere     8    276   49/85/91/51  0   0     5            26            1/15         2    3          9.4    9            0          
+p-free-transport      6    279   54/92/85/48  0   0     14           24            3/13         3    3          1.8    20           0          
+p-free-transport      7    279   57/82/87/53  0   0     14           24            3/11         2    3          5.4    25           0          
+p-free-transport      8    286   57/83/100/46 0   0     5            23            1/15         2    1          10.1   25           0          
+p-youth-unemployment  6    269   55/73/91/50  0   0     14           25            3/12         2    1          4.8    42           0          
+p-youth-unemployment  7    277   54/77/95/51  0   0     14           25            3/12         2    1          9.7    25           0          
+p-youth-unemployment  8    289   54/90/97/48  0   0     0            24            1/15         2    2          13.4   17           0          
+p-rural-youth         6    273   55/93/76/49  0   0     14           25            3/14         2    3          4      20           0          
+p-rural-youth         7    280   56/79/89/56  0   0     14           24            3/11         2    3          9.3    22           0          
+p-rural-youth         8    289   53/94/101/41 0   0     1            21            1/15         2    5          10.7   0            0          
+
+Result: 18 of 18 with no red Ward · 18 of 18 with no amber Ward · words 268-289 (all inside 260-290: true) · longest copied run 5 words · slot-shape failures 0
+Long words by band (mean): 6 = 3.6% · 7 = 7.3% · 8 = 10.7%   (guide scripts, same prompts: B1 2-7%, B2 5-10%, C1 13-25%)
+
+================================================================================
+p-cars-city · Band 6 · DISCUSS · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 50%
+================================================================================
+The question of government control over private cars in city centres matters to many people today. This essay examines cleaner city air and the freedom to drive and argues that cities should improve their buses and trains and slowly remove the dirtiest cars.
+
+The first key point is the need to cut the pollution from city traffic. It works by cutting the fumes that people breathe in busy streets. We can see this clearly in clean-air zones that keep the oldest, dirtiest cars out of the centre. However, a full ban hurts workers who have no good bus or train, so this point has its limits. Such a ban could leave a nurse on a night shift with no way to get to the hospital.
+
+The second key point is the freedom of each person to go where they want. It operates through keeping people free to cross the city with no government control, and the effect is visible in a parent who can drive a child to school and still get to work on time. For many families, a car is the easiest way to reach work, school and the shops in one day. Even so, too much driving leads to traffic jams and dirty air, which is worth remembering. When everyone drives at the same time, nobody moves quickly.
+
+In conclusion, governments should make public transport better and take the worst cars off the road step by step. Taking cleaner city air together with the freedom to drive, this is the most reasonable view, because good city rules must protect the air and let people travel.
+
+Words: 268 (43 / 82 / 96 / 47)
+Wards: length:ok · paras:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 16% · frame words (mine): 68 = 25% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 14" · wider list 3 of 14 (21%)
+Reference (Ward): Reference and substitution: 3 · longest copied run: 5 words ("private cars in city centres") · long words: 3%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 8% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-cars-city · Band 7 · DISCUSS · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 40%
+================================================================================
+The question of government control over the use of privately owned cars in city centres matters to many people today. This essay examines cleaner city air and personal freedom and argues that councils should invest in public transport while phasing out the dirtiest vehicles.
+
+The first key point is the urgent need to reduce the pollution that city traffic creates. It works by cutting the exhaust fumes that people breathe in crowded city districts. We can see this clearly in low-emission zones that keep the most polluting cars out of central districts. However, a full ban creates problems for workers with no good bus or train service, so this point has its limits. Such a ban could leave a nurse on a night shift with no way to reach the hospital.
+
+The second key point is the freedom of each person to move around and travel as they choose. It operates through protecting the right of people to cross the city without state interference, and the effect is visible in free entry to central districts along the ordinary public road network. For many families, a car is the only practical way to combine work, school and shopping in one day. Even so, unlimited driving builds up into constant traffic jams and dirty air, which is worth remembering. When everyone drives at the same time, nobody moves quickly.
+
+In conclusion, cities should improve buses and trains while gradually taking the most polluting cars off the road. Taking cleaner city air together with personal freedom, this is the most reasonable view, because good city policy has to protect the environment and keep people able to travel.
+
+Words: 274 (44 / 87 / 96 / 47)
+Wards: length:ok · paras:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 16% · frame words (mine): 68 = 25% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 14" · wider list 3 of 14 (21%)
+Reference (Ward): Reference and substitution: 3 · longest copied run: 4 words ("cars in city centres") · long words: 6.5%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 0% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-cars-city · Band 8 · DISCUSS · frames: R8 lean frame (DISCUSS) · share limit 40%
+================================================================================
+Opinion is divided on the regulation of private cars in city centres. Proponents emphasise cleaner air, whereas critics point to freedom of movement. This essay argues that city authorities should phase out the most polluting vehicles while expanding public transport, rather than ban cars outright.
+
+At the heart of the first view lies the need to reduce the air pollution that urban traffic produces. The argument rests on removing exhaust emissions from the streets where most people live and work. Doing so is likely to mean fewer breathing problems for residents. A telling case is the low-emission zone, which bars the most polluting engines from central districts. Seldom, however, is this the whole story: an outright ban would strand commuters for whom no bus or train is available. Such a ban might leave a nurse on a night shift with no means of reaching the hospital.
+
+The other side of the question is the freedom of individuals to travel as they choose. Its force derives from protecting the right of citizens to cross the city without state interference. The effect is visible in the household that relies on one car to combine work, school and shopping in a single day. It would be simplistic, however, to accept this without qualification: unrestricted driving tends to produce the congestion and polluted air that limit everyone's freedom. A right exercised by everyone at once ends in a queue.
+
+On balance, cities should bar the most polluting cars first and make sure that commuters have a bus or train to take instead. The case rests on a simple principle: a city owes its residents both clean air and the means to move, and neither an outright ban nor unrestricted driving provides both.
+
+Words: 288 (45 / 101 / 89 / 53)
+Wards: length:ok · paras:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 8% · frame words (mine): 72 = 25% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 0 of 16" · wider list 0 of 16 (0%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 5 words ("private cars in city centres") · long words: 10.4%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 17% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-fast-food-tax · Band 6 · DISCUSS · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 50%
+================================================================================
+The question of the right of the government to change what people eat with taxes matters to many people today. This essay examines taxes for better health and free choice of food and argues that governments should tax harmful ingredients and make healthy food cheaper.
+
+The first key point is the use of high taxes on unhealthy food to improve people's health. It works by making unhealthy food cost more so people buy less of it. Doing so turns a fast-food meal from a daily habit into a treat. We can see this clearly in sugar taxes on fizzy drinks that made companies change their recipes. However, these taxes take a bigger part of poor families' money, so this point has its limits. A family with little money notices every price rise at the shop.
+
+The second key point is the freedom of each person to decide what they eat and drink. It operates through letting the government give people information, not orders, so each person decides, and the effect is visible in clear labels on packets and health adverts that help shoppers choose. Even so, real choice needs good information, and adverts shape what children like from an early age, which is worth remembering. A child who sees burger adverts every week may later choose burgers just out of habit.
+
+In conclusion, the government should put taxes on the worst foods and help families to buy healthy meals. Taking taxes for better health together with free choice of food, this is the most reasonable view, because a choice is only real when cheap, healthy food is sold nearby.
+
+Words: 269 (45 / 90 / 86 / 48)
+Wards: length:ok · paras:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 14% · frame words (mine): 68 = 25% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 14" · wider list 3 of 14 (21%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 3 words ("food to improve") · long words: 5.2%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 40% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-fast-food-tax · Band 7 · DISCUSS · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 40%
+================================================================================
+The question of the right of the state to shape what people eat through heavy taxation matters to many people today. This essay examines health taxes on fast food and free choice over food and argues that governments should tax the clearly harmful ingredients and make healthy food cheaper.
+
+The first key point is the use of heavy taxes on unhealthy food in order to improve public health. It works by making unhealthy products cost more until people clearly buy less of them. Doing so turns a fast-food meal from a daily habit into a treat. We can see this clearly in sugar taxes on fizzy drinks that have made producers change their recipes. However, these taxes take a much larger share of income from the poorest families, so this point has its limits.
+
+The second key point is the freedom of individual people to decide what they will eat and drink. It operates through letting the state inform people rather than force them, so each person stays in control, and the effect is visible in clear labels on packets and health campaigns that help shoppers choose. Even so, real choice depends on good information, while advertising shapes taste from early childhood, which is worth remembering. A child who watches burger advertisements every week may later choose burgers out of habit rather than judgement.
+
+In conclusion, the state should aim taxes only at the worst ingredients and lower the cost of healthy meals. Taking health taxes on fast food together with free choice over food, this is the most reasonable view, because choice only means something when a cheap and healthy option is actually available nearby.
+
+Words: 276 (49 / 85 / 90 / 52)
+Wards: length:ok · paras:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 14% · frame words (mine): 68 = 25% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 13" · wider list 3 of 13 (23%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 4 words ("to improve public health") · long words: 6.5%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 33% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-fast-food-tax · Band 8 · DISCUSS · frames: R8 lean frame (DISCUSS) · share limit 40%
+================================================================================
+Opinion is divided on the use of taxation to influence what people eat. Proponents emphasise public health, whereas critics point to freedom of choice. This essay argues that governments should tax the most harmful ingredients while subsidising healthier alternatives.
+
+At the heart of the first view lies the case for a tax on fast food as a public health measure. The argument rests on raising the price of unhealthy products until shoppers buy noticeably fewer of them. Such a measure can also act earlier, on what producers put on the shelf. A telling case is the levy on sugary drinks in Britain, which led manufacturers to cut the sugar in their recipes. Seldom, however, is this the whole story: such a tax tends to take a larger share of income from the poorest households.
+
+The other side of the question is the right of adults to decide what they eat. Its force derives from leaving the state to inform rather than compel, so that the decision stays with the individual. The effect is visible in clear nutritional labels and public campaigns that help shoppers to compare products. It would be simplistic, however, to accept this without qualification: a choice is free only where the chooser is informed, and tastes are shaped by advertising from early childhood. This argument is weakest for the young, since a child raised on burger advertisements may come to prefer burgers out of habit rather than judgement.
+
+On balance, governments should raise the price of the worst ingredients and lower that of healthy food. The case rests on a simple principle: freedom of choice is meaningful only where an affordable alternative exists.
+
+Words: 276 (39 / 95 / 107 / 35)
+Wards: length:ok · paras:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 8% · frame words (mine): 72 = 26% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 0 of 15" · wider list 0 of 15 (0%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 3 words ("on fast food") · long words: 10.1%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 38% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-cctv-everywhere · Band 6 · ADVANTAGE · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 50%
+================================================================================
+The question of the spread of cameras in schools and public places matters to many people today. This essay examines safety from crime and the loss of privacy and argues that the advantages outweigh the disadvantages if videos are kept for a short time and few people can see them.
+
+The first key point is the way cameras help to prevent crime. It works by making it easier to catch criminals, so crime is less worth trying. We can see this clearly in station car parks, where thieves often stay away once cameras go up. The same cameras also help people to feel safe when they travel alone at night. However, a thief can simply move to the next street that has no camera, so this point has its limits.
+
+The second key point is the loss of privacy and being watched all the time. It operates through keeping records of people's movements that can be stolen, sold or misused, and the effect is visible in a data leak that puts videos of ordinary people online. Being filmed all day may also stop some people from joining a peaceful protest. Even so, strict rules on how long video is kept and who may see it reduce the danger, which is worth remembering. A school, for example, can delete its videos after one week.
+
+In conclusion, I believe that cameras do more good than harm when the videos are deleted soon and well protected. Taking safety from crime together with the loss of privacy, this is the most reasonable view, because rules can control the misuse of videos, while a crime that nobody filmed is much harder to solve.
+
+Words: 278 (50 / 80 / 93 / 55)
+Wards: length:ok · paras:ok · verdict:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 14% · frame words (mine): 68 = 24% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 14" · wider list 3 of 14 (21%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 3 words ("outweigh the disadvantages") · long words: 2.9%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 10% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-cctv-everywhere · Band 7 · ADVANTAGE · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 40%
+================================================================================
+The question of the growth of camera surveillance in schools and public places matters to many people today. This essay examines safety from crime and the loss of privacy and argues that the advantages outweigh the disadvantages, as long as footage is kept only briefly and access to it is tightly controlled.
+
+The first key point is the prevention of crime and the evidence that cameras provide for investigation. It works by raising the chance that an offender is identified, which makes theft and violence less worth trying. We can see this clearly in station car parks, where theft from vehicles tends to fall once cameras are installed. The same cameras also reassure people travelling alone at night. However, a determined offender simply moves to the nearest street without a camera, so this point has its limits.
+
+The second key point is the loss of privacy and the acceptance of being watched all the time. It operates through building up records of where law-abiding people go, which can be leaked, sold or misused by whoever holds them, and the effect is visible in a data leak that puts footage of private citizens online. Constant filming may also discourage peaceful protest. Even so, strict limits on how long footage is kept and who may see it remove much of the danger, which is worth remembering.
+
+In conclusion, cameras are more beneficial than harmful, provided that recordings are deleted soon and seen by few people. Taking safety from crime together with the loss of privacy, this is the most reasonable view, because the risk to privacy can be controlled by rules, while a crime that nobody recorded is much harder to solve.
+
+Words: 280 (52 / 85 / 87 / 56)
+Wards: length:ok · paras:ok · verdict:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 14% · frame words (mine): 68 = 24% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 13" · wider list 3 of 13 (23%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 3 words ("outweigh the disadvantages") · long words: 6.4%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 0% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-cctv-everywhere · Band 8 · ADVANTAGE · frames: R8 lean frame (ADVANTAGE) · share limit 40%
+================================================================================
+Assessments of the expansion of camera surveillance across schools and public spaces vary sharply. The gains centre on public safety; the costs centre on privacy. On balance, this essay argues that the advantages outweigh the disadvantages, provided that footage is retained briefly and access to it is tightly controlled.
+
+The foremost benefit is the deterrent effect of cameras on theft and assault. The gain stems from raising the probability that an offender is identified, which makes theft and assault less worth attempting. A telling case is the station car park, where vehicle crime tends to fall once cameras are installed. This advantage extends to investigation: the same footage gives detectives evidence that witnesses often cannot supply. The benefit is not universal, since a determined offender simply relocates to the nearest street without a camera.
+
+The principal cost, however, is the erosion of privacy in everyday life. The difficulty stems from accumulating records of where law-abiding citizens go, which can be leaked, sold or misused by those who hold them. The effect is visible in a data breach that places footage of private citizens online. Knowing that they are filmed, some citizens may also think twice before joining a lawful protest. Yet strict limits on how long footage is retained and who may view it remove much of the danger, so the cost can be contained.
+
+Once the two are weighed against each other, the benefits to safety outweigh the costs to privacy, so long as recordings are deleted promptly and seen by few. The case rests on a simple principle: a partial protection is still worth having when its main risk can be contained by rules.
+
+Words: 276 (49 / 85 / 91 / 51)
+Wards: length:ok · paras:ok · verdict:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 5% · frame words (mine): 72 = 26% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 0 of 15" · wider list 1 of 15 (7%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 3 words ("outweigh the disadvantages") · long words: 9.4%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 9% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-free-transport · Band 6 · OPINION · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 50%
+================================================================================
+The question of free buses and trains that are paid for by taxes matters to many people today. This essay examines the small effect of lower prices and a better use of tax money and argues that this idea is mostly wrong: governments should keep fares low and improve services instead of ending fares.
+
+The first key point is the weak effect of low prices on people who drive every day. It works by bringing walkers onto buses while drivers, who care about time, keep driving. In this way, the buses get fuller, but the roads stay just as busy. We can see this clearly in a city where free buses fill with people who used to walk, while the roads stay full of cars. However, for poor workers the fare is a real cost, and free travel helps them, so this point has its limits.
+
+The second key point is the use of tax money to end fares, not to improve services. It operates through paying for lost ticket money instead of more routes and more buses, and the effect is visible in a city that makes its buses free and then has no money for new routes. Drivers change when the bus comes often and goes where they need to go. Even so, a very rich city could pay for free fares and better services, which is worth remembering.
+
+In conclusion, I mostly disagree: cities should keep tickets cheap and make public transport better. Taking the small effect of lower prices together with a better use of tax money, this is the most reasonable view, because people leave cars for fast, reliable buses, not just cheap ones.
+
+Words: 279 (54 / 92 / 85 / 48)
+Wards: length:ok · paras:ok · extent:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 14% · frame words (mine): 68 = 24% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 13" · wider list 3 of 13 (23%)
+Reference (Ward): Reference and substitution: 3 · longest copied run: 3 words ("buses and trains") · long words: 1.8%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 20% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-free-transport · Band 7 · OPINION · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 40%
+================================================================================
+The question of the provision of free buses and trains paid for by taxes matters to many people today. This essay examines the weak pull of price and the best use of tax money and argues that this policy is largely mistaken: governments should keep fares low and spend on frequency and coverage rather than abolish fares.
+
+The first key point is the weak effect of price alone on the choices of regular car users. It works by attracting people who already walk or cycle while leaving drivers, who care more about time than money, unmoved. We can see this clearly in a city whose free buses fill with former pedestrians while its car traffic hardly changes. However, for commuters on low incomes the fare is a real barrier that free travel removes, so this point has its limits.
+
+The second key point is the use of public money to abolish fares instead of improving the service. It operates through spending the budget on replacing lost ticket income rather than on the routes and frequency that pull drivers out of their cars, and the effect is visible in a city that abolishes fares and then cannot afford the new routes that drivers want. Even so, a city with a large budget could in theory pay for both free fares and better services, which is worth remembering.
+
+In conclusion, I largely disagree: cities should keep tickets cheap and improve the service. Taking the weak pull of price together with the best use of tax money, this is the most reasonable view, because commuters leave their cars behind when public transport is fast and reliable, not just when it is cheap.
+
+Words: 279 (57 / 82 / 87 / 53)
+Wards: length:ok · paras:ok · extent:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 14% · frame words (mine): 68 = 24% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 11" · wider list 3 of 11 (27%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 3 words ("buses and trains") · long words: 5.4%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 25% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-free-transport · Band 8 · OPINION · frames: R8 lean frame (OPINION_AGAINST) · share limit 40%
+================================================================================
+Calls for fare-free public transport funded by taxation have grown louder in recent years. Two considerations count against it: the weak pull of price on drivers and the opportunity cost of abolishing fares. This essay argues that this proposal is largely mistaken: governments should subsidise fares and invest in frequency and coverage rather than abolish fares entirely.
+
+The first justification concerns the limited influence of price alone on the choices of habitual car users. The difficulty stems from attracting passengers who already walk or cycle while leaving drivers, who value time above money, unmoved. Abolition may therefore fill buses without emptying roads. A telling case is a city whose free buses fill with former pedestrians while its car traffic barely changes. Granted, for low-income commuters the fare is a genuine barrier that free travel removes; the central point nevertheless stands.
+
+A second, arguably stronger, consideration is the diversion of public funds from service quality to the abolition of the fare. The damage is done by spending the budget on replacing lost fare revenue rather than on the routes and frequency that draw drivers from their cars. Instructive here is a network that gains passengers when it opens new lines and shortens waiting times. Spent on service rather than on fares, the same budget is likely to move more drivers. The point holds even though a city with a large budget could in principle fund both free fares and improved services.
+
+It follows that governments should keep fares low rather than remove them, and put the money saved into faster, more frequent services. The case rests on a simple principle: commuters abandon their cars when public transport is fast and reliable, not merely when it is cheap.
+
+Words: 286 (57 / 83 / 100 / 46)
+Wards: length:ok · paras:ok · extent:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 5% · frame words (mine): 65 = 23% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 0 of 15" · wider list 1 of 15 (7%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 1 words ("for") · long words: 10.1%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 25% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-youth-unemployment · Band 6 · PROBLEM · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 50%
+================================================================================
+The question of the gap between graduates' degrees and the jobs that are open matters to many people today. This essay examines degrees that do not match jobs and better course planning and argues that governments and universities must first plan courses around the jobs that exist and then add work practice to each course.
+
+The first key point is the gap between university degrees and the skills employers need. It works by pushing students into famous courses instead of courses with open jobs. We can see this clearly in a country with too many law and business graduates but empty jobs in nursing. However, a second cause is that students pick a course years before they know which jobs will exist, so this point has its limits.
+
+The second key point is the closer matching of university places and courses to the jobs needed. It operates through funding subjects that lead to jobs and adding work at a company to each course, and the effect is visible in degree courses where students switch between classes and work at a company. Even so, guesses about future jobs are often wrong, and a course can soon be out of date, which is worth remembering. This is why a second measure is needed: work experience lets students see real jobs early.
+
+In conclusion, universities must match their courses to real jobs first and then give students some time at a company. Taking degrees that do not match jobs together with better course planning, this is the most reasonable view, because the right skills get graduates hired, which general study cannot replace.
+
+Words: 269 (55 / 73 / 91 / 50)
+Wards: length:ok · paras:ok · position:ok · coverage:ok · parts:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 14% · frame words (mine): 68 = 25% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 12" · wider list 3 of 12 (25%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 1 words ("the") · long words: 4.8%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 42% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-youth-unemployment · Band 7 · PROBLEM · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 40%
+================================================================================
+The question of the gap between the qualifications of graduates and the jobs on offer matters to many people today. This essay examines badly matched degrees and better course planning and argues that governments and universities must fund places and design courses according to where the jobs are, with a placement for every student.
+
+The first key point is the difference between the degrees universities produce and the skills employers need. It works by pushing students into popular courses because of their prestige rather than the vacancies that exist. We can see this clearly in a country with surplus law graduates beside unfilled jobs in nursing. However, a second cause is that families choose a course years before they can see which jobs will exist, so this point has its limits.
+
+The second key point is the closer matching of university places and courses to the jobs the economy needs. It operates through directing money and places towards the fields with vacancies and building work placements into every course, and the effect is visible in degree programmes in which students split their time between lectures and a partner company. Even so, forecasts of demand are unreliable, and a course built for today's vacancies may soon be out of date, which is worth remembering. This is why the second measure matters: placements show students real jobs early.
+
+In conclusion, universities must teach what employers are hiring for and add a placement to each course. Taking badly matched degrees together with better course planning, this is the most reasonable view, because a graduate whose skills match a vacancy gets hired, and no amount of general education replaces that fit.
+
+Words: 277 (54 / 77 / 95 / 51)
+Wards: length:ok · paras:ok · position:ok · coverage:ok · parts:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 14% · frame words (mine): 68 = 25% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 12" · wider list 3 of 12 (25%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 1 words ("the") · long words: 9.7%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 25% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-youth-unemployment · Band 8 · PROBLEM · frames: R8 lean frame (PROBLEM) · share limit 40%
+================================================================================
+The persistence of the mismatch between graduate qualifications and available employment demands explanation. The problem is rooted in poorly targeted degrees; the remedy lies in closer alignment with demand. This essay argues that governments and universities must first align places and curricula with labour-market demand, and then build a work placement into each course.
+
+The principal driver of this problem is the divergence between the degrees universities produce and the skills employers require. The cause operates by channelling students into courses chosen for prestige rather than for the vacancies that exist. A telling case is an oversupply of graduates in business and law alongside unfilled posts in engineering and nursing. A second factor makes matters worse: families must choose a course when they cannot yet see which jobs will exist. Chosen at school, a degree meets a labour market that has since moved on.
+
+The most promising response is the closer alignment of university places and curricula with labour-market demand. The measure works by steering funding and places towards the fields with vacancies and building work placements into each course. The effect is visible in cooperative degree programmes in which students alternate between lectures and a partner company. On its own, however, it falls short: forecasts of demand are unreliable, and a course designed for today's vacancies may soon be out of date. Hence the second measure: a placement lets students test a career before it is too late to change.
+
+It follows that universities must begin by designing their courses around real vacancies, and then give each student time with an employer. The case rests on a simple principle: a graduate whose skills match a vacancy is hired, and no amount of general education substitutes for that fit.
+
+Words: 289 (54 / 90 / 97 / 48)
+Wards: length:ok · paras:ok · position:ok · coverage:ok · parts:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 0% · frame words (mine): 70 = 24% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 0 of 15" · wider list 1 of 15 (7%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 2 words ("of this") · long words: 13.4%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 17% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-rural-youth · Band 6 · TWOPART · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 50%
+================================================================================
+The question of the move of young people from the countryside to big cities matters to many people today. This essay examines the pull of city jobs and courses and empty villages and crowded cities and argues that this move is mostly bad for the country, even if it helps the young people who leave.
+
+The first key point is the universities and skilled jobs found in only a few big cities. It works by pulling ambitious students to the one place with the courses and jobs. A student who wants to be an engineer often has no course near home. We can see this clearly in capitals that hold most of a country's universities, offices and hospitals. However, many young people go for city freedom as much as for work, so this point has its limits. In a big city, they can live in their own way.
+
+The second key point is empty villages and overcrowded cities that receive the newcomers. It operates through leaving villages to old people while city homes and buses overflow, and the effect is visible in country towns whose school closed as the capital built more towers. A village with no young adults soon loses its shops and its clinic. Even so, money sent home and skills brought back partly make up for this, which is worth remembering.
+
+In conclusion, I believe that the country loses more than it gains from this change. Taking the pull of city jobs and courses together with empty villages and crowded cities, this is the most reasonable view, because a country wastes talent when all its chances are in one city.
+
+Words: 273 (55 / 93 / 76 / 49)
+Wards: length:ok · paras:ok · twopart:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 14% · frame words (mine): 68 = 25% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 14" · wider list 3 of 14 (21%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 3 words ("for the country") · long words: 4%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 20% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-rural-youth · Band 7 · TWOPART · frames: Calculating Engine frame for Bands 6-7: its own introduction line + template.js b2-u-a / -b / -c · share limit 40%
+================================================================================
+The question of the movement of young people from country areas to big cities matters to many people today. This essay examines the pull of city universities and jobs and rural decline and urban crowding and argues that the movement is a negative development overall, and governments should place universities, hospitals and employers in regional cities.
+
+The first key point is the concentration of universities and skilled jobs in a few big cities. It works by pulling ambitious school leavers to the few places where the courses and careers they want actually exist. We can see this clearly in capital cities that hold most of a country's universities, head offices and hospitals. However, many young people leave as much for the freedom of a city as for its opportunities, so this point has its limits.
+
+The second key point is the emptying of country communities and the overloading of the cities that take them in. It operates through leaving villages with an ageing population and few workers, while city housing, transport and schools are stretched past their limits, and the effect is visible in provincial towns where the school has closed while the capital builds more and more tower blocks. Even so, the money migrants send home and the skills some eventually bring back partly make up for the loss, which is worth remembering.
+
+In conclusion, this trend harms the country, so governments should spread good jobs across the regions. Taking the pull of city universities and jobs together with rural decline and urban crowding, this is the most reasonable view, because a country that puts all its opportunity in one city wastes the talent of every region outside it.
+
+Words: 280 (56 / 79 / 89 / 56)
+Wards: length:ok · paras:ok · twopart:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 14% · frame words (mine): 68 = 24% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 2 of 11" · wider list 3 of 11 (27%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 3 words ("a negative development") · long words: 9.3%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 22% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+================================================================================
+p-rural-youth · Band 8 · TWOPART · frames: R8 lean frame (TWOPART_NEG) · share limit 40%
+================================================================================
+Two questions follow from the migration of young people from rural areas to major cities. The answers lie in the concentration of opportunity and in the cost to the regions respectively. This essay argues that this movement is, on balance, a negative development for the nation, even though it rewards many who leave.
+
+The first question turns on the concentration of higher education and skilled employment in a few large cities. Its influence stems from drawing ambitious school leavers to the few places where the courses and careers they want actually exist. This trend tends to feed itself: each graduate who stays adds to the capital's pull. A telling case is the capital that holds most of a country's universities, head offices and hospitals. This answer needs one qualification: many young people leave as much for the anonymity and freedom of a city as for its opportunities.
+
+On the second question, the answer turns on the hollowing out of rural communities and the overloading of the cities that absorb them. The harm operates through leaving villages with an ageing population and few workers, while the city's housing, transport and schools are stretched beyond capacity. The effect is visible in provincial towns where the school has closed while the capital builds ever more tower blocks. Deprived of its young adults, a village loses those who would have run its shops and clinics. Yet the money migrants send home and the skills some eventually bring back partly offset the loss.
+
+On balance, the country loses more from its ageing villages and overloaded cities than its migrants gain. The case rests on a simple principle: a country that concentrates opportunity in a single city wastes the potential of every region outside it.
+
+Words: 289 (53 / 94 / 101 / 41)
+Wards: length:ok · paras:ok · twopart:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none
+Template share (Ward): 1% · frame words (mine): 60 = 21% of the essay
+Linker-first sentences: Ward "Sentences starting with a linker: 0 of 15" · wider list 1 of 15 (7%)
+Reference (Ward): Reference and substitution: 2 · longest copied run: 5 words ("a negative development for the") · long words: 10.7%
+checkThesis: pass · checkBody: pass / pass
+Position: in paragraph 1 (frame lead-in "argues that") and restated in paragraph 4; P4 overlap 0% (fresh if 50% or less)
+Slot shapes: all 14 values pass (11 variables + 2 short facets + restated Position)
+Repeated sentence openers (first two words): none
+
+################################################################################
+A SECOND DIRECTION (METHOD Tree S) · p-cars-city · Band 7 · DISCUSS · favour view A (the ban side): the rejected view goes in Body A, the favoured view in Body B
+################################################################################
+The question of government control over the use of privately owned cars in city centres matters to many people today. This essay examines personal freedom and cleaner city air and argues that cleaner air should come first: councils should close the busiest central streets to private cars, with exemptions for workers who have no other transport.
+
+The first key point is the freedom of each person to move around and travel as they choose. It works by protecting the right of people to cross the city without state interference. We can see this clearly in free entry to central districts along the ordinary public road network. However, unlimited driving builds up into constant traffic jams and dirty air, so this point has its limits. When everyone drives at the same time, nobody moves quickly.
+
+The second key point is the urgent need to reduce the pollution that city traffic creates. It operates through cutting the exhaust fumes that people breathe in crowded city districts, and the effect is visible in low-emission zones that keep the most polluting cars out of central districts. Doing so protects the children and older residents who are most at risk from dirty air. Even so, a full ban creates problems for workers with no good bus or train service, which is worth remembering. This is why such a ban needs exemptions for night workers.
+
+In conclusion, cities should keep most cars out of their busiest streets and help the workers who still need to drive. Taking personal freedom together with cleaner city air, this is the most reasonable view, because dirty air harms everyone who breathes it, while the problems of a ban fall on a few people who can be helped.
+
+Words: 287 (56 / 78 / 95 / 58) · Wards: length:ok · paras:ok · position:ok · coverage:ok · b0mech:ok · b0ex:ok · b0nu:ok · b1mech:ok · b1ex:ok · b1nu:ok · linkers:ok · reference:ok · template:ok
+Red: none · Amber: none · Ward share 15% · frame words 68 = 24% · Reference and substitution: 5 · linker-first (wider list) 3 of 14 · copied run 4 · long words 5.9%
+checkThesis: true · checkBody: true / true · P4 overlap 36% · slot shapes: pass · repeated openers: none
+
+################################################################################
+ALTERNATIVE (evidence for METHOD 7.1) · Band 8 values compiled into the C1 template lines of template.js (the lines each guide/<id>.c1.js script uses), extras appended at the end of each body
+################################################################################
+--- p-cars-city · c1-i1, c1-a3, c1-b1, c1-c2
+The ongoing discourse surrounding the regulation of private cars in city centres frequently highlights its multifaceted implications. While considerable attention is paid to cleaner air, the significance of freedom of movement is equally difficult to ignore. This essay contends that city authorities should phase out the most polluting vehicles while expanding public transport, rather than ban cars outright.
+
+The primary justification often cited within this context is the need to reduce the air pollution that urban traffic produces. The argument rests on removing exhaust emissions from the streets where most people live and work; The point is illustrated by the low-emission zone, which bars the most polluting engines from central districts. However, this approach fails to account for an outright ban would strand commuters for whom no bus or train is available. Doing so is likely to mean fewer breathing problems for residents. Such a ban might leave a nurse on a night shift with no means of reaching the hospital.
+
+Equally significant is the phenomenon's relationship to the freedom of individuals to travel as they choose. This dimension functions through protecting the right of citizens to cross the city without state interference, as evidenced by the household that relies on one car to combine work, school and shopping in a single day. Nevertheless, unrestricted driving tends to produce the congestion and polluted air that limit everyone's freedom, a consideration that tempers any uncritical endorsement of this view. A right exercised by everyone at once ends in a queue.
+
+Ultimately, viewing the regulation of private cars in city centres exclusively through a singular lens represents a dangerously narrow perspective. The evidence considered here supports the view that cities should bar the most polluting cars first and make sure that commuters have a bus or train to take instead; a city owes its residents both clean air and the means to move, and neither an outright ban nor unrestricted driving provides both.
+
+Words 321 (58 / 103 / 88 / 72) · red: none · amber: length (Length: 321 words) · Ward share 27% · frame words 97 = 30% · long words 16.8% · copied run 5 · repeated openers: none
+
+--- p-fast-food-tax · c1-i1, c1-a3, c1-b1, c1-c2
+The ongoing discourse surrounding the use of taxation to influence what people eat frequently highlights its multifaceted implications. While considerable attention is paid to public health, the significance of freedom of choice is equally difficult to ignore. This essay contends that governments should tax the most harmful ingredients while subsidising healthier alternatives.
+
+The primary justification often cited within this context is the case for a tax on fast food as a public health measure. The argument rests on raising the price of unhealthy products until shoppers buy noticeably fewer of them; The point is illustrated by the levy on sugary drinks in Britain, which led manufacturers to cut the sugar in their recipes. However, this approach fails to account for such a tax tends to take a larger share of income from the poorest households. Such a measure can also act earlier, on what producers put on the shelf.
+
+Equally significant is the phenomenon's relationship to the right of adults to decide what they eat. This dimension functions through leaving the state to inform rather than compel, so that the decision stays with the individual, as evidenced by clear nutritional labels and public campaigns that help shoppers to compare products. Nevertheless, a choice is free only where the chooser is informed, and tastes are shaped by advertising from early childhood, a consideration that tempers any uncritical endorsement of this view. This argument is weakest for the young, since a child raised on burger advertisements may come to prefer burgers out of habit rather than judgement.
+
+Ultimately, viewing the use of taxation to influence what people eat exclusively through a singular lens represents a dangerously narrow perspective. The evidence considered here supports the view that governments should raise the price of the worst ingredients and lower that of healthy food; freedom of choice is meaningful only where an affordable alternative exists.
+
+Words 310 (52 / 97 / 106 / 55) · red: none · amber: none · Ward share 28% · frame words 97 = 31% · long words 16.8% · copied run 3 · repeated openers: none
+
+--- p-cctv-everywhere · c1-advantage-intro, c1-advantage-bodyA, c1-advantage-bodyB, c1-advantage-conclusion
+The emergence of the expansion of camera surveillance across schools and public spaces has generated both considerable benefits and genuine costs. Its principal advantage lies in public safety, whereas its most significant drawback is privacy. On balance, this essay argues that the advantages outweigh the disadvantages, provided that footage is retained briefly and access to it is tightly controlled.
+
+The foremost benefit is the deterrent effect of cameras on theft and assault. This advantage arises from raising the probability that an offender is identified, which makes theft and assault less worth attempting, a pattern evident in the station car park, where vehicle crime tends to fall once cameras are installed. Admittedly, a determined offender simply relocates to the nearest street without a camera; nonetheless, the gain is substantial. This advantage extends to investigation: the same footage gives detectives evidence that witnesses often cannot supply.
+
+Set against this is the erosion of privacy in everyday life. The difficulty stems from accumulating records of where law-abiding citizens go, which can be leaked, sold or misused by those who hold them, as is evident in a data breach that places footage of private citizens online. It should be noted, however, that strict limits on how long footage is retained and who may view it remove much of the danger, which means the cost is neither inevitable nor unmanageable. Knowing that they are filmed, some citizens may also think twice before joining a lawful protest.
+
+In conclusion, once public safety is weighed against privacy, the benefits to safety outweigh the costs to privacy, so long as recordings are deleted promptly and seen by few. This judgement rests on the fact that a partial protection is still worth having when its main risk can be contained by rules.
+
+Words 293 (59 / 85 / 97 / 52) · red: none · amber: b0ex (Body 1: no concrete example); b1ex (Body 2: no concrete example); newidea (Possible new material in the conclusion: deleted, promptly, partial) · Ward share 26% · frame words 86 = 29% · long words 11.9% · copied run 3 · repeated openers: this advantage x2
+
+--- p-free-transport · c1-opinion-intro, c1-opinion-bodyA, c1-opinion-bodyB, c1-opinion-conclusion
+The proposition that fare-free public transport funded by taxation is desirable has gained considerable currency. This essay argues that this proposal is largely mistaken: governments should subsidise fares and invest in frequency and coverage rather than abolish fares entirely, on the grounds of the weak pull of price on drivers and, more decisively, the opportunity cost of abolishing fares.
+
+The first justification concerns the limited influence of price alone on the choices of habitual car users. Its force derives from attracting passengers who already walk or cycle while leaving drivers, who value time above money, unmoved, a dynamic clearly visible in a city whose free buses fill with former pedestrians while its car traffic barely changes. While it is true that for low-income commuters the fare is a genuine barrier that free travel removes, this qualification limits rather than negates the argument. Abolition may therefore fill buses without emptying roads.
+
+A second, arguably stronger, consideration is the diversion of public funds from service quality to the abolition of the fare. This operates by spending the budget on replacing lost fare revenue rather than on the routes and frequency that draw drivers from their cars, subsequently producing a network that gains passengers when it opens new lines and shortens waiting times. Not even the fact that a city with a large budget could in principle fund both free fares and improved services substantially undermines its weight. Spent on service rather than on fares, the same budget is likely to move more drivers.
+
+In conclusion, governments should keep fares low rather than remove them, and put the money saved into faster, more frequent services. Taken together, the weak pull of price on drivers and the opportunity cost of abolishing fares make this the only defensible reading, because commuters abandon their cars when public transport is fast and reliable, not merely when it is cheap.
+
+Words 312 (59 / 91 / 101 / 61) · red: none · amber: none · Ward share 20% · frame words 78 = 25% · long words 11.8% · copied run 1 · repeated openers: none
+
+--- p-youth-unemployment · c1-problem-intro, c1-problem-bodyA, c1-problem-bodyB, c1-problem-conclusion
+The issue of the mismatch between graduate qualifications and available employment has become increasingly pressing. Its primary cause is poorly targeted degrees, and the most promising remedy is closer alignment with demand. This essay examines the causal mechanism before evaluating the solution, concluding that governments and universities must first align places and curricula with labour-market demand, and then build a work placement into each course.
+
+At the root of the problem lies the divergence between the degrees universities produce and the skills employers require. The mechanism is straightforward: the cause operates by channelling students into courses chosen for prestige rather than for the vacancies that exist. The consequences are visible in an oversupply of graduates in business and law alongside unfilled posts in engineering and nursing. Compounding the difficulty, families must choose a course when they cannot yet see which jobs will exist, which renders the problem resistant to simple intervention. Chosen at school, a degree meets a labour market that has since moved on.
+
+The remedy that most directly addresses this cause is the closer alignment of university places and curricula with labour-market demand. It succeeds by steering funding and places towards the fields with vacancies and building work placements into each course, thereby targeting the source rather than the symptom; the evidence of its effect lies in cooperative degree programmes in which students alternate between lectures and a partner company. It must be conceded that forecasts of demand are unreliable, and a course designed for today's vacancies may soon be out of date, so the measure is necessary rather than sufficient. Hence the second measure: a placement lets students test a career before it is too late to change.
+
+In conclusion, since the mismatch between graduate qualifications and available employment stems principally from poorly targeted degrees, closer alignment with demand is the logical response. Universities must begin by designing their courses around real vacancies, and then give each student time with an employer, because a graduate whose skills match a vacancy is hired, and no amount of general education substitutes for that fit.
+
+Words 345 (65 / 100 / 116 / 64) · red: none · amber: length (Length: 345 words); plural-c (The prompt asks for causes (plural): no second cause found); b1ex (Body 2: no concrete example) · Ward share 27% · frame words 111 = 32% · long words 16.1% · copied run 2 · repeated openers: none
+
+--- p-rural-youth · c1-twopart-intro, c1-twopart-bodyA, c1-twopart-bodyB, c1-twopart-conclusion
+The question of the migration of young people from rural areas to major cities invites two distinct enquiries. This essay responds to the first with the concentration of opportunity and to the second with the cost to the regions, before arguing that this movement is, on balance, a negative development for the nation, even though it rewards many who leave.
+
+With regard to the first question, the answer lies in the concentration of higher education and skilled employment in a few large cities. This follows from drawing ambitious school leavers to the few places where the courses and careers they want actually exist, a relationship clearly observable in the capital that holds most of a country's universities, head offices and hospitals. Granted, many young people leave as much for the anonymity and freedom of a city as for its opportunities; the central answer nevertheless holds. This trend tends to feed itself: each graduate who stays adds to the capital's pull.
+
+As for the second question, the hollowing out of rural communities and the overloading of the cities that absorb them is the decisive factor. Its influence operates through leaving villages with an ageing population and few workers, while the city's housing, transport and schools are stretched beyond capacity, as illustrated by provincial towns where the school has closed while the capital builds ever more tower blocks. That the money migrants send home and the skills some eventually bring back partly offset the loss qualifies but does not overturn this answer. Deprived of its young adults, a village loses those who would have run its shops and clinics.
+
+In conclusion, the concentration of opportunity resolves the first question and the cost to the regions the second. Considered together, the country loses more from its ageing villages and overloaded cities than its migrants gain, since a country that concentrates opportunity in a single city wastes the potential of every region outside it.
+
+Words 320 (60 / 100 / 107 / 53) · red: none · amber: position (Position not restated in the conclusion); b0mech (Body 1: no mechanism) · Ward share 20% · frame words 82 = 26% · long words 11.6% · copied run 5 · repeated openers: none
+
+
