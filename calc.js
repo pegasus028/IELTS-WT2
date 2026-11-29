@@ -35,7 +35,9 @@
     { id: 'low', name: 'Low', note: 'All 14 slots on one page, with where to look and the rule for each. Run the program, fix, run again.' },
     { id: 'exam', name: 'Exam', note: '14 empty slots, no signals, five minutes (the decode time in the exam). One run.' }
   ];
-  var LOOKNAME = { instruction: 'the last sentence (the instruction)', absolute: 'the strong words in the views', actor: 'who the prompt says should act', sideA: 'the first side of the prompt', sideB: 'the second side of the prompt' };
+  /* WRITE steps: which part of the prompt lights up */
+  var LOOKKEY = { position: 'instruction', core: 'sides', facetA: 'sideA', facetB: 'sideB', shortA: 'sideA', shortB: 'sideB', nuanceA: 'sideA', nuanceB: 'sideB', mechA: 'sideA', mechB: 'sideB', exA: 'sideA', exB: 'sideB', positionR: 'instruction', rationale: 'instruction' };
+  var LOOKNAME = { sides: 'both sides of the prompt: the Core Topic must cover them all', instruction: 'the last sentence (the instruction)', absolute: 'the strong words in the views', actor: 'who the prompt says should act', sideA: 'the first side of the prompt', sideB: 'the second side of the prompt' };
   var STORY = {
     title: 'The Calculating Engine',
     text: [
@@ -169,7 +171,7 @@
   function stopClock() { if (clock) clearInterval(clock); clock = null; }
   function setLook(at) {
     var f = $('#cv-prompt', EL); if (!f) return;
-    var map = { instruction: 'instruction', absolute: 'absolute', actor: 'actor', sideA: 'sideA', sideB: 'sideB', mechA: 'sideA', mechB: 'sideB' };
+    var map = { instruction: 'instruction', absolute: 'absolute', actor: 'actor', sideA: 'sideA', sideB: 'sideB', sides: 'sides', mechA: 'sideA', mechB: 'sideB' };
     var k = map[at] || ''; f.setAttribute('data-look', k);
     var l = $('#cv-look', EL); if (l) l.innerHTML = k ? '<span class="cv-lk">Look</span> ' + esc(LOOKNAME[k]) : (at ? '<span class="cv-lk">Look</span> ' + esc(at) : '');
   }
@@ -190,7 +192,7 @@
   function step() {
     if (R.i >= R.steps.length) return finish();
     var st = R.steps[R.i], q = $('#cv-q', EL), high = R.level === 'high', typed = R.level === 'medium' && st.kind === 'write';
-    setLook(st.look); paintReg();
+    setLook(LOOKKEY[st.key] || st.look); paintReg();
     var kind = st.kind === 'write' ? 'WRITE' : st.kind === 'choice' ? 'CHOOSE' : 'THINK';
     var h = '<p class="kicker"><span class="cv-k ' + st.kind + '">' + kind + '</span> ' + esc(st.fn || '') + ' · ' + esc(st.label) + '</p><h3 class="gd-ask">' + esc(st.ask) + '</h3>';
     if (high || st.kind !== 'write') h += '<div class="cv-rule"><span class="cv-th">Rule</span> ' + esc(st.rule) + '</div>';

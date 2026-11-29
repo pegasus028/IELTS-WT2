@@ -2,7 +2,8 @@
    QUILLMOOR · THE SCRIPTORIUM — calc.css  (29 Nov 2026)
    The Calculating Engine (calc.js), a mode of the Scriptorium. Reuses .gd-opt / .gd-hint from guide.css.
    =========================================================================== */
-#w-calc .card{margin-bottom:14px}
+#w-calc .card{margin-bottom:14px;padding:14px 16px}
+#w-calc .card.cv-q,#w-calc .gd-q{padding:14px 16px}
 .cv-land h3{margin:0 0 10px}
 .cv-flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
 .cv-flow>i{align-self:center;font-style:normal;color:var(--gold);font-weight:700}
@@ -120,7 +121,7 @@
 .cv-reg{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cv-prompt .cv-ptext{line-height:1.65;font-size:.98rem;margin:0}
 .cv-sen{border-radius:4px;transition:background .2s}
-.cv-prompt[data-look="instruction"] .lk-instruction,.cv-prompt[data-look="sideA"] .lk-sideA,.cv-prompt[data-look="sideB"] .lk-sideB{background:rgba(59,91,219,.14);box-shadow:0 0 0 2px rgba(59,91,219,.25)}
+.cv-prompt[data-look="sides"] .lk-sideA,.cv-prompt[data-look="sides"] .lk-sideB,.cv-prompt[data-look="instruction"] .lk-instruction,.cv-prompt[data-look="sideA"] .lk-sideA,.cv-prompt[data-look="sideB"] .lk-sideB{background:rgba(59,91,219,.14);box-shadow:0 0 0 2px rgba(59,91,219,.25)}
 .cv-prompt[data-look="absolute"] .lk-absolute,.cv-prompt[data-look="actor"] .lk-actor{background:#3b5bdb;color:#fff;padding:0 3px;border-radius:3px}
 .cv-k.choice{background:#7c3aed}
 .cv-words{font-size:.88rem;line-height:1.7;padding:7px 10px;border-radius:var(--r-s);margin:0 0 8px;background:var(--gold-soft)}
